@@ -5,7 +5,7 @@
 -- 2) «# Del 1», «# Del 1 - utan hjelpemiddel» eller «# Del 1: utan hjelpemiddel»
 --    blir eit tydeleg delskilje (klassen .lf-del på nett, eige band i PDF).
 --    Står det berre «Del 1» eller «Del 2», blir «utan/med hjelpemiddel» lagt til.
--- 3) [ord]{.mark} blir mint-markering og [ord]{.u} mint understrek i PDF-en,
+-- 3) [ord]{.mark} blir molte-markering og [ord]{.u} molte-strek under i PDF-en,
 --    også i tittelen. På nett gjer temaet det same med CSS.
 
 local auto_subtitle = nil
@@ -50,7 +50,7 @@ local function header(h)
       return { pandoc.RawBlock("typst", "#pagebreak(weak: true)"), h }
     end
   else
-    local c = pandoc.Inlines({ pandoc.Span(inlines(nr), { class = "lf-del-nr" }) })
+    local c = pandoc.Inlines({ pandoc.Span(inlines(rest ~= "" and (nr .. ":") or nr), { class = "lf-del-nr" }) })
     if rest ~= "" then
       c:insert(pandoc.Space())
       c:insert(pandoc.Span(inlines(rest), { class = "lf-del-tekst" }))

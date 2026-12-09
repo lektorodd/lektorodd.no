@@ -1,207 +1,207 @@
 {
-  "text-color": "#1F2933",
+  "text-color": "#1E2A2E",
   "background-color": null,
-  "line-number-color": "#5B6573",
+  "line-number-color": "#5A6870",
   "line-number-background-color": null,
   "text-styles": {
     "Alert": {
-      "text-color": "#C53030",
+      "text-color": "#B8304A",
       "background-color": null,
       "bold": true,
       "italic": false,
       "underline": false
     },
     "Annotation": {
-      "text-color": "#5B6573",
+      "text-color": "#5A6870",
       "background-color": null,
       "bold": false,
       "italic": true,
       "underline": false
     },
     "Attribute": {
-      "text-color": "#276749",
+      "text-color": "#2F7434",
       "background-color": null,
       "bold": false,
       "italic": false,
       "underline": false
     },
     "BaseN": {
-      "text-color": "#2B6CB0",
+      "text-color": "#1F6FB2",
       "background-color": null,
       "bold": false,
       "italic": false,
       "underline": false
     },
     "BuiltIn": {
-      "text-color": "#1E4B7B",
+      "text-color": "#0F5E63",
       "background-color": null,
       "bold": false,
       "italic": false,
       "underline": false
     },
     "Char": {
-      "text-color": "#276749",
+      "text-color": "#2F7434",
       "background-color": null,
       "bold": false,
       "italic": false,
       "underline": false
     },
     "Comment": {
-      "text-color": "#5B6573",
+      "text-color": "#5A6870",
       "background-color": null,
       "bold": false,
       "italic": true,
       "underline": false
     },
     "CommentVar": {
-      "text-color": "#5B6573",
+      "text-color": "#5A6870",
       "background-color": null,
       "bold": false,
       "italic": true,
       "underline": false
     },
     "Constant": {
-      "text-color": "#805AD5",
+      "text-color": "#0F5E63",
       "background-color": null,
       "bold": false,
       "italic": false,
       "underline": false
     },
     "ControlFlow": {
-      "text-color": "#1E4B7B",
+      "text-color": "#0F5E63",
       "background-color": null,
       "bold": true,
       "italic": false,
       "underline": false
     },
     "DataType": {
-      "text-color": "#1E4B7B",
+      "text-color": "#0F5E63",
       "background-color": null,
       "bold": false,
       "italic": false,
       "underline": false
     },
     "DecVal": {
-      "text-color": "#2B6CB0",
+      "text-color": "#1F6FB2",
       "background-color": null,
       "bold": false,
       "italic": false,
       "underline": false
     },
     "Documentation": {
-      "text-color": "#5B6573",
+      "text-color": "#5A6870",
       "background-color": null,
       "bold": false,
       "italic": true,
       "underline": false
     },
     "Error": {
-      "text-color": "#C53030",
+      "text-color": "#B8304A",
       "background-color": null,
       "bold": true,
       "italic": false,
       "underline": false
     },
     "Extension": {
-      "text-color": "#1E4B7B",
+      "text-color": "#0F5E63",
       "background-color": null,
       "bold": false,
       "italic": false,
       "underline": false
     },
     "Float": {
-      "text-color": "#2B6CB0",
+      "text-color": "#1F6FB2",
       "background-color": null,
       "bold": false,
       "italic": false,
       "underline": false
     },
     "Function": {
-      "text-color": "#2B6CB0",
+      "text-color": "#1F6FB2",
       "background-color": null,
       "bold": false,
       "italic": false,
       "underline": false
     },
     "Import": {
-      "text-color": "#1E4B7B",
+      "text-color": "#0F5E63",
       "background-color": null,
       "bold": false,
       "italic": false,
       "underline": false
     },
     "Information": {
-      "text-color": "#5B6573",
+      "text-color": "#5A6870",
       "background-color": null,
       "bold": false,
       "italic": true,
       "underline": false
     },
     "Keyword": {
-      "text-color": "#1E4B7B",
+      "text-color": "#0F5E63",
       "background-color": null,
       "bold": true,
       "italic": false,
       "underline": false
     },
     "Operator": {
-      "text-color": "#5B6573",
+      "text-color": "#5A6870",
       "background-color": null,
       "bold": false,
       "italic": false,
       "underline": false
     },
     "Other": {
-      "text-color": "#1F2933",
+      "text-color": "#1E2A2E",
       "background-color": null,
       "bold": false,
       "italic": false,
       "underline": false
     },
     "Preprocessor": {
-      "text-color": "#805AD5",
+      "text-color": "#0F5E63",
       "background-color": null,
       "bold": false,
       "italic": false,
       "underline": false
     },
     "SpecialChar": {
-      "text-color": "#276749",
+      "text-color": "#2F7434",
       "background-color": null,
       "bold": false,
       "italic": false,
       "underline": false
     },
     "SpecialString": {
-      "text-color": "#276749",
+      "text-color": "#2F7434",
       "background-color": null,
       "bold": false,
       "italic": false,
       "underline": false
     },
     "String": {
-      "text-color": "#276749",
+      "text-color": "#2F7434",
       "background-color": null,
       "bold": false,
       "italic": false,
       "underline": false
     },
     "Variable": {
-      "text-color": "#1F2933",
+      "text-color": "#1E2A2E",
       "background-color": null,
       "bold": false,
       "italic": false,
       "underline": false
     },
     "VerbatimString": {
-      "text-color": "#276749",
+      "text-color": "#2F7434",
       "background-color": null,
       "bold": false,
       "italic": false,
       "underline": false
     },
     "Warning": {
-      "text-color": "#C53030",
+      "text-color": "#B8304A",
       "background-color": null,
       "bold": true,
       "italic": true,

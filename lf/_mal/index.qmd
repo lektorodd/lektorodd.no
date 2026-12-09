@@ -2,8 +2,8 @@
 # Mal for nytt løysingsforslag:
 #   1. Kopier mappa lf/_mal/ til til dømes lf/S1-H26/
 #   2. Fyll inn dei fire linjene under og namnet på PDF-en
-#   3. Vil du markere eitt ord i tittelen med mint, skriv til dømes
-#      title: "H26 // [S1]{.mark}". [ord]{.u} gir mint understrek.
+#   3. Vil du markere eitt ord i tittelen (molte), skriv til dømes
+#      title: "H26 // [S1]{.mark}". Bruk markering høgst éin gong.
 #   4. Skriv. Forfattar, PDF-oppsett og innleiing kjem frå lf/_metadata.yml og lf/_intro.qmd
 title: "H26 // S1"
 subtitle: "Løysingsforslag S1, hausten 2026"

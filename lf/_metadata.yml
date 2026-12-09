@@ -21,9 +21,9 @@ format:
   lektorodd-lf-typst:
     # Fontane ligg i utvidinga, så PDF-en ikkje er avhengig av kva som er installert
     font-paths: ["/_extensions/lektorodd/lektorodd-lf/fonts"]
-    mainfont: Source Sans 3
-    heading-family: Space Grotesk
-    codefont: JetBrains Mono
+    mainfont: Inter
+    heading-family: Figtree
+    codefont: IBM Plex Mono
     code-line-numbers: true
     toc: false
 

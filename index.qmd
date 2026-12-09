@@ -19,24 +19,28 @@ listing:
     date-format: "DD.MM.YYYY"
 ---
 
+```{=html}
+<header class="lo-hero lo-toppband rutepapir column-screen">
+  <div class="lo-hero-inni">
+    <h1>Matte, geofag og <span class="mark">kode</span></h1>
+    <p class="lo-ingress">Eg er Torodd, lektor i vidaregåande. Her legg eg ut løysingsforslag til eksamen, små appar eg har laga til timane, og tekstar om programmering og KI i skulen.</p>
+  </div>
+</header>
+```
+
 ::::: {.lo-framside}
 
 ```{=html}
-<header class="lo-hero">
-  <h1>Matte, geofag og <span class="mark">kode</span></h1>
-  <p class="lo-ingress">Eg er Torodd, lektor i vidaregåande. Her legg eg ut løysingsforslag til eksamen, små appar eg har laga til timane, og tekstar om programmering og KI i skulen.</p>
-</header>
-
 <nav class="lo-vegar" aria-label="Innhald">
-  <a class="lo-veg t-stat" href="lf.html">
+  <a class="lo-veg" href="lf.html">
     <span class="lo-veg-tittel">Løysingsforslag</span>
     <span class="lo-veg-tekst">Eksamen i 2P, 2P-Y, S1 og S2, med Python der det passar.</span>
   </a>
-  <a class="lo-veg t-kode" href="appar.html">
+  <a class="lo-veg c-havbla" href="appar.html">
     <span class="lo-veg-tittel">Appar</span>
     <span class="lo-veg-tekst">Terning, grupper, forteiknsskjema og andre små verktøy til timen.</span>
   </a>
-  <a class="lo-veg t-kart" href="blogg.html">
+  <a class="lo-veg c-tare" href="blogg.html">
     <span class="lo-veg-tittel">Blogg</span>
     <span class="lo-veg-tekst">Tips og erfaringar med KI, programmering og digitale verktøy.</span>
   </a>

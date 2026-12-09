@@ -3,7 +3,6 @@ title: "Appar"
 description: "Små verktøy eg har laga til timane. Dei fleste køyrer rett i nettlesaren og samlar ikkje inn data."
 title-block-banner: true
 comments: false
-body-classes: lo-utan-ark
 ---
 
 <!--
@@ -15,7 +14,7 @@ Appane ligg på one.com utanfor Quarto, så adressene må peike dit dei faktisk 
 ## Matematikk
 
 ```{=html}
-<div class="lo-appar t-stat">
+<div class="lo-appar">
   <a class="lo-app" href="https://fagkart.lektorodd.no/s2/">
     <span class="lo-app-bilete" data-namn="Fagkart"><img src="appar/bilete/fagkart.jpg" alt="Fagkart for S2 med tema som boksar og piler mellom dei" loading="lazy" onerror="this.remove()"></span>
     <span class="lo-app-innhald">
@@ -62,7 +61,7 @@ Appane ligg på one.com utanfor Quarto, så adressene må peike dit dei faktisk 
 ## Geofag
 
 ```{=html}
-<div class="lo-appar t-kart">
+<div class="lo-appar c-tare">
   <a class="lo-app" href="/geotid.html">
     <span class="lo-app-bilete" data-namn="Tidsreisa"><img src="appar/bilete/geotid.jpg" alt="Tidsreisa: plasser utryddinga av dinosaurane på den geologiske tidslinja" loading="lazy" onerror="this.remove()"></span>
     <span class="lo-app-innhald">
@@ -85,7 +84,7 @@ Appane ligg på one.com utanfor Quarto, så adressene må peike dit dei faktisk 
 ## Til læraren
 
 ```{=html}
-<div class="lo-appar t-kode">
+<div class="lo-appar c-havbla">
   <a class="lo-app" href="https://klassekart.lektorodd.no">
     <span class="lo-app-bilete" data-namn="Klassekart"><img src="appar/bilete/klassekart.jpg" alt="Ferdig trekt klassekart med firarbord og oppdikta namn" loading="lazy" onerror="this.remove()"></span>
     <span class="lo-app-innhald">
