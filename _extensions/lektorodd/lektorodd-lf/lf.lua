@@ -5,6 +5,8 @@
 -- 2) «# Del 1», «# Del 1 - utan hjelpemiddel» eller «# Del 1: utan hjelpemiddel»
 --    blir eit tydeleg delskilje (klassen .lf-del på nett, eige band i PDF).
 --    Står det berre «Del 1» eller «Del 2», blir «utan/med hjelpemiddel» lagt til.
+-- 3) [ord]{.mark} blir mint-markering og [ord]{.u} mint understrek i PDF-en,
+--    også i tittelen. På nett gjer temaet det same med CSS.
 
 local auto_subtitle = nil
 
@@ -76,7 +78,21 @@ local function meta(m)
   return m
 end
 
+-- Signaturmarkeringar i PDF (#lo-mark og #lo-u i typst-template.typ)
+local function span(el)
+  if not quarto.doc.is_format("typst") then return nil end
+  local fn = nil
+  if el.classes:includes("mark") then fn = "lo-mark"
+  elseif el.classes:includes("u") then fn = "lo-u" end
+  if not fn then return nil end
+  local out = pandoc.List({ pandoc.RawInline("typst", "#" .. fn .. "[") })
+  out:extend(el.content)
+  out:insert(pandoc.RawInline("typst", "]"))
+  return out
+end
+
 return {
+  { Span = span },
   { Header = header },
   { Meta = meta },
 }
