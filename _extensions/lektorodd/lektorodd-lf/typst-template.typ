@@ -315,11 +315,12 @@
     if type(it.dest) == str { underline(offset: 1.6pt, stroke: 0.5pt + lo.blue, it) } else { it }
   }
 
-  // ── Tittel: kvit, utan rutepapir, med tynn linje under ──────
+  // ── Toppband på side 1: krem med rutepapir, logo og tittel ──
+  // Resten av dokumentet er kvitt og roleg.
   if title != none {
     pad(x: -mx, top: -mtop)[
-      #block(width: 100%, inset: (x: mx, top: 1.3cm, bottom: 0.7cm),
-             stroke: (bottom: 0.5pt + lo.border-strong))[
+      #block(width: 100%, fill: lo-rutepapir, inset: (x: mx, top: 1.3cm, bottom: 0.9cm),
+             stroke: (bottom: 0.6pt + rgb("#D8D2C4")))[
         #place(top + right, dy: -0.35cm, image(lo-logo, format: "svg", width: 2.6cm))
         #set par(justify: false, leading: 0.45em)
         #text(font: heading-family, weight: 600, size: 26pt, fill: lo.ink-strong, tracking: -0.03em)[#title]
@@ -327,7 +328,9 @@
           v(-2pt)
           text(font: font, size: 13pt, fill: lo.muted)[#subtitle]
         }
-        #v(10pt)
+        #v(8pt)
+        #rect(width: 56pt, height: 4pt, fill: lo.mint, stroke: none)
+        #v(6pt)
         #set text(font: codefont, size: 8pt, fill: lo.muted)
         #let meta = ()
         #if authors != none { for a in authors { meta.push(a.name) } }
