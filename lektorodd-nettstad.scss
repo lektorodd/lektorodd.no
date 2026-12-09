@@ -61,8 +61,16 @@ mark, .mark {
   font-size: 1.3rem;
   color: var(--lo-ink-strong) !important;
 }
-.navbar .nav-link.active,
 .navbar .nav-link:hover { color: var(--lo-accent) !important; }
+// Aktiv fane: ikkje berre farge (UU), men halvfeit og strek under
+.navbar .nav-link.active {
+  color: var(--lo-ink-strong) !important;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--lo-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
 
 // ---- Tittelband på lister og vanlege sider: kvitt, med hårstrek ----
 .quarto-title-banner {
