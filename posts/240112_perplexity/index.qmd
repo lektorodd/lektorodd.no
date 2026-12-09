@@ -4,7 +4,7 @@ description: "Erfaringar med, og tankar kring Google-utfordraren Perplexity.ai"
 from: markdown+emoji
 author: "Torodd F. Ottestad"
 date: "2024-01-19"
-categories: [KI, verktøy, tips]
+categories: [KI, verktøy]
 image: "robotsvarar.png"
 ---
 

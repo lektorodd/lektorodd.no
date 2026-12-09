@@ -1,15 +1,13 @@
 ---
 title: "Løysingsforslag matteeksamen"
+description: "Eksamen i 2P, 2P-Y, S1 og S2. Kvart løysingsforslag finst på nett og som PDF."
 listing:
-  type: default
   contents: lf/
-  sort: "date desc"
-  categories: true
+  template: _lf-oversikt.ejs
+  fields: [title, date, categories, pdf]
   sort-ui: false
   filter-ui: false
-  fields: [date, title, reading-time, description]
-page-layout: full
+page-layout: article
 title-block-banner: true
 comments: false
 ---
-

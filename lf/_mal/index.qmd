@@ -1,11 +1,12 @@
 ---
 # Mal for nytt løysingsforslag:
 #   1. Kopier mappa lf/_mal/ til til dømes lf/S1-H26/
-#   2. Fyll inn dei fire linjene under og namnet på PDF-en
+#   2. Fyll inn linjene under og namnet på PDF-en (både pdf og output-file)
 #   3. Skriv. Forfattar, PDF-oppsett og innleiing kjem frå lf/_metadata.yml og lf/_intro.qmd
 title: "H26 // S1"
 subtitle: "Løysingsforslag S1, hausten 2026"
 date: 2026-12-01
+pdf: "S1-H26.pdf"   # same namn som output-file under
 categories: [S1, H26, eksamen]
 format:
   lektorodd-lf-typst:

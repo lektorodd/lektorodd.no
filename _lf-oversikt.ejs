@@ -1,0 +1,42 @@
+```{=html}
+<%
+// Løysingsforslaga gruppert etter fag, nyaste eksamen først.
+// Fag = første kategori, eksamen = «H25 // 2P-Y» i tittelen, PDF = pdf i front matter.
+const fagrekkje = ["2P", "2P-Y", "S1", "S2"];
+const grupper = {};
+for (const item of items) {
+  const fag = (item.categories && item.categories[0]) || "Anna";
+  (grupper[fag] = grupper[fag] || []).push(item);
+}
+const eksamen = (t) => {
+  const m = /^\s*([HV])(\d\d)/i.exec(t || "");
+  if (!m) return { namn: t, nokkel: 0 };
+  const haust = m[1].toUpperCase() === "H";
+  return { namn: (haust ? "Haust" : "Vår") + " 20" + m[2], nokkel: Number(m[2]) * 2 + (haust ? 1 : 0) };
+};
+const mappe = (p) => p.replace(/[^/]*$/, "");
+const pdfAdresse = (item) => {
+  if (!item.pdf) return null;
+  return item.pdf.startsWith("../../") ? item.pdf.slice(6) : mappe(item.path) + item.pdf;
+};
+const fagliste = Object.keys(grupper).sort((a, b) => {
+  const ia = fagrekkje.indexOf(a), ib = fagrekkje.indexOf(b);
+  return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+});
+%>
+<div class="lo-lf-oversikt">
+<% for (const fag of fagliste) { %>
+  <section class="lo-lf-fag">
+    <h2><%= fag %></h2>
+    <ul class="lo-lf-rader">
+    <% for (const item of grupper[fag].sort((a, b) => eksamen(b.title).nokkel - eksamen(a.title).nokkel)) { const e = eksamen(item.title); const pdf = pdfAdresse(item); %>
+      <li <%= metadataAttrs(item) %>>
+        <a class="lo-lf-namn" href="<%- item.path %>"><%= e.namn %></a>
+        <% if (pdf) { %><a class="lo-lf-pdf" href="<%- pdf %>">PDF</a><% } %>
+      </li>
+    <% } %>
+    </ul>
+  </section>
+<% } %>
+</div>
+```

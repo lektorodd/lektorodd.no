@@ -3,7 +3,7 @@ title: "Quarto"
 from: markdown+emoji
 author: "Torodd F. Ottestad"
 date: "2024-09-24"
-categories: [verktøy, programmering, tips]
+categories: [verktøy, programmering]
 image: "quarto-logo.png"
 draft: true
 ---

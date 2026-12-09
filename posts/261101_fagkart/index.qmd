@@ -4,7 +4,7 @@ description: "Fagkart viser korleis S2 heng saman, kva elevane bør kunne frå f
 from: markdown+emoji
 author: "Torodd F. Ottestad"
 date: "2026-11-01"
-categories: [fagkart, matematikk, S2, læreplan, eigenvurdering, KI]
+categories: [matematikk, verktøy]
 image: bilete/blogg-tema.png
 ---
 

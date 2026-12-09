@@ -11,6 +11,7 @@ format-links:
 from: markdown+emoji
 author: "Torodd F. Ottestad"
 date: "09-19-2025"
+pdf: "S1-V25.pdf"
 categories: [S1, V25, eksamen]
 ---
 

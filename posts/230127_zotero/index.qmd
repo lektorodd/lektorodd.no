@@ -2,8 +2,9 @@
 title: "Zotero - kva, kvifor, korleis?"
 from: markdown+emoji
 author: "Torodd F. Ottestad"
+description: "Kva Zotero er, kvifor det løner seg å bruke det i undervisinga, og konkrete tips for å kome i gang."
 date: "2023-01-27"
-categories: [verktøy, kjelder, tips]
+categories: [verktøy]
 image: "forside_zot.jpg"
 ---
 
