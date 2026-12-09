@@ -7,7 +7,7 @@
   bg: rgb("#FFFFFF"),
   subtle: rgb("#EFF3F5"),
   sand: rgb("#F4EFE6"),
-  grid: rgb(15, 94, 99, 11),        // petrol, 4,5 % dekking
+  grid: rgb("#E2DFD6"),             // tynne grå liner på sand, som på nett
   border: rgb("#E2E6E9"),
   border-strong: rgb("#C9CFD3"),
   ink: rgb("#1E2A2E"),
@@ -16,7 +16,7 @@
   accent: rgb("#0F5E63"),           // petrol
   accent-soft: rgb("#E6F4F5"),
   link: rgb("#055156"),
-  mark: rgb("#FFDBBD"),             // molte-200
+  mark: rgb("#D4E7E8"),             // petrol-100 (molte krasja med sandbandet)
   havbla: rgb("#1F6FB2"), havbla-soft: rgb("#E9F4FF"),
   tare: rgb("#2F7434"), tare-soft: rgb("#E8F9E8"),
   molte-text: rgb("#9C5800"), molte: rgb("#E8913A"), molte-soft: rgb("#FFF4EA"),
@@ -31,7 +31,7 @@
 #let lo-ordmerke(size) = text(font: lo-display, weight: 700, size: size, fill: lo.ink-strong, tracking: -0.02em)[lektorodd]
 
 // ── Markering ────────────────────────────────────────────────
-// [ord]{.mark} gir molte bak ordet, [ord]{.u} molte-strek under (sjå lf.lua).
+// [ord]{.mark} gir lys petrol bak ordet, [ord]{.u} strek under (sjå lf.lua).
 // Bruk markering éin gong per dokument, helst i tittelen.
 #let lo-mark(body) = box(
   fill: lo.mark, radius: 3pt, inset: (x: 0.2em), outset: (y: 0.12em),
@@ -153,11 +153,11 @@
   )
 }
 
-// Rutepapir: sand flate med svakt petrol-rutenett, 18 pt rute (24 px på nett)
+// Rutepapir: tynne grå liner, 18 pt rute (24 px på nett). Flisa har ingen
+// eigen botn, så skøytane mellom flisene viser sand og ikkje kvitt.
 #let lo-rutepapir = tiling(size: (18pt, 18pt))[
-  #place(rect(width: 18pt, height: 18pt, fill: lo.sand, stroke: none))
-  #place(line(start: (0pt, 0pt), end: (18pt, 0pt), stroke: 0.5pt + lo.grid))
-  #place(line(start: (0pt, 0pt), end: (0pt, 18pt), stroke: 0.5pt + lo.grid))
+  #place(line(start: (0pt, 0pt), end: (18pt, 0pt), stroke: 0.4pt + lo.grid))
+  #place(line(start: (0pt, 0pt), end: (0pt, 18pt), stroke: 0.4pt + lo.grid))
 ]
 
 // Plain tekst frå innhald (til å dele «Del 1: utan hjelpemiddel»)
@@ -317,8 +317,8 @@
   // Resten av dokumentet er kvitt og roleg.
   if title != none {
     pad(x: -mx, top: -mtop)[
-      #block(width: 100%, fill: lo-rutepapir, inset: (x: mx, top: 1.3cm, bottom: 0.9cm),
-             stroke: (bottom: 0.75pt + lo.border))[
+      #block(width: 100%, fill: lo.sand, stroke: (bottom: 0.75pt + lo.border))[
+      #block(width: 100%, fill: lo-rutepapir, inset: (x: mx, top: 1.3cm, bottom: 0.9cm), above: 0pt, below: 0pt)[
         #place(top + right, dy: -0.3cm, lo-ordmerke(14pt))
         #set par(justify: false, leading: 0.45em)
         #text(font: heading-family, weight: 700, size: 26pt, fill: lo.ink-strong, tracking: -0.03em)[#title]
@@ -334,6 +334,7 @@
         #meta.push[lektorodd.no/lf]
         // Komma mellom felta (ikkje midtprikk eller strek)
         #meta.join(", ")
+      ]
       ]
     ]
     v(0.6cm)

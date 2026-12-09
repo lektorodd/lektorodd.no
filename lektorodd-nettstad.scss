@@ -4,7 +4,7 @@
 //  Ligg oppå theme-lektorodd.scss (lys) og theme-lektorodd-dark.scss (mørk).
 //  Brukar CSS-variablane --lo-*, så same regel verkar i begge modusar.
 //  Fargebruk: petrol overalt, havblå og tare berre der eit kort eller
-//  ein seksjon er sitt eige (.c-havbla, .c-tare). Molte berre i .mark.
+//  ein seksjon er sitt eige (.c-havbla, .c-tare).
 // ============================================================
 
 // ---- Grunn --------------------------------------------------
@@ -19,7 +19,7 @@ h1, h2, h3, .quarto-title h1.title {
 }
 main p, main li { max-width: 66ch; }
 
-// Markering: molte bak eitt ord per side
+// Markering: lys petrol bak eitt ord per side (molte krasja med sandbandet)
 mark, .mark {
   background: var(--lo-mark);
   color: #0E1B1F;

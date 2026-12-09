@@ -5,7 +5,7 @@
 -- 2) «# Del 1», «# Del 1 - utan hjelpemiddel» eller «# Del 1: utan hjelpemiddel»
 --    blir eit tydeleg delskilje (klassen .lf-del på nett, eige band i PDF).
 --    Står det berre «Del 1» eller «Del 2», blir «utan/med hjelpemiddel» lagt til.
--- 3) [ord]{.mark} blir molte-markering og [ord]{.u} molte-strek under i PDF-en,
+-- 3) [ord]{.mark} blir markering (lys petrol) og [ord]{.u} strek under i PDF-en,
 --    også i tittelen. På nett gjer temaet det same med CSS.
 
 local auto_subtitle = nil
