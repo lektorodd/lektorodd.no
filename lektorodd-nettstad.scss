@@ -1,14 +1,103 @@
 /*-- scss:rules --*/
 // ============================================================
-//  Lektorodd - reglar berre for lektorodd.no
-//  Ligg oppa theme-lektorodd.scss og theme-lektorodd-dark.scss.
-//  Brukar CSS-variablane --lo-*, sa same regel verkar i lys og mork.
+//  Lektorodd Fjord: reglar for lektorodd.no
+//  Ligg oppå theme-lektorodd.scss (lys) og theme-lektorodd-dark.scss (mørk).
+//  Brukar CSS-variablane --lo-*, så same regel verkar i begge modusar.
+//  Fargebruk: petrol overalt, havblå og tare berre der eit kort eller
+//  ein seksjon er sitt eige (.c-havbla, .c-tare).
 // ============================================================
 
-// ---- Kategoriar i listene (blogg, lf) ----------------------
+// ---- Grunn --------------------------------------------------
+body {
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+p { text-wrap: pretty; }
+h1, h2, h3, .quarto-title h1.title {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+main p, main li { max-width: 66ch; }
+
+// Markering: finst, men skal brukast svært sjeldan. Ikkje i titlar.
+mark, .mark {
+  background: var(--lo-mark);
+  color: #0E1B1F;
+  padding: 0 .25em;
+  border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.u { box-shadow: inset 0 -0.22em 0 var(--lo-mark); }
+::selection { background: var(--lo-mark); color: #0E1B1F; }
+
+:focus-visible { outline: 2px solid var(--lo-focus); outline-offset: 2px; }
+
+// Fargeklassar: set éin på ein seksjon eller eit kort
+.c-havbla { --lo-theme: var(--lo-havbla); --lo-theme-soft: var(--lo-havbla-soft); }
+.c-tare   { --lo-theme: var(--lo-tare);   --lo-theme-soft: var(--lo-tare-soft); }
+
+// Toppbandet: sand, valfritt med rutepapir (berre her)
+.lo-toppband {
+  background-color: var(--lo-sand);
+  border-bottom: 1px solid var(--lo-border);
+}
+.lo-toppband.rutepapir,
+.lo-lf .quarto-title-banner {
+  background-image:
+    linear-gradient(var(--lo-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--lo-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+// ---- Navbar -------------------------------------------------
+.navbar {
+  border-bottom: 1px solid var(--lo-border);
+}
+.navbar-brand, .navbar-title {
+  font-family: $headings-font-family;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 1.3rem;
+  color: var(--lo-ink-strong) !important;
+}
+.navbar .nav-link:hover { color: var(--lo-accent) !important; }
+// Aktiv fane: ikkje berre farge (UU), men halvfeit og strek under
+.navbar .nav-link.active {
+  color: var(--lo-ink-strong) !important;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--lo-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+// ---- Tittelband på lister og vanlege sider: kvitt, med hårstrek ----
+.quarto-title-banner {
+  background: var(--lo-bg);
+  color: var(--lo-ink-strong);
+  border-bottom: 1px solid var(--lo-border);
+}
+.quarto-title-banner .title,
+.quarto-title-banner h1 { color: var(--lo-ink-strong); }
+.quarto-title-banner .description,
+.quarto-title-banner .subtitle { color: var(--lo-muted); }
+.quarto-title-meta-heading {
+  font-family: $font-family-monospace;
+  font-size: .72rem;
+  letter-spacing: .02em;
+  color: var(--lo-muted);
+}
+.quarto-title-meta-contents {
+  font-family: $font-family-monospace;
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+// Kategoriar (temamerke) etter tittelen
+.quarto-title-block .quarto-categories .quarto-category,
 .quarto-listing-category .category,
-.listing-categories .listing-category,
-.quarto-grid-item .listing-categories .listing-category {
+.listing-categories .listing-category {
   display: inline-block;
   background: var(--lo-surface);
   color: var(--lo-ink);
@@ -22,14 +111,21 @@
 }
 .quarto-listing-category .category.active,
 .quarto-listing-category .category:hover {
-  border-color: var(--lo-blue);
-  color: var(--lo-blue);
+  border-color: var(--lo-accent);
+  color: var(--lo-accent);
 }
 
+// ---- Kort og lister -----------------------------------------
+.card, .quarto-grid-item {
+  background: var(--lo-surface);
+  border: 1px solid var(--lo-border);
+  border-radius: 8px;
+  box-shadow: var(--lo-shadow-sm);
+}
 .quarto-grid-item .card-title,
 .quarto-post .listing-title {
   font-family: $headings-font-family;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.01em;
 }
 .listing-date, .listing-reading-time {
@@ -38,26 +134,88 @@
   font-variant-numeric: tabular-nums;
 }
 
-// ---- Framside ----------------------------------------------
+// ---- Kode ---------------------------------------------------
+div.sourceCode {
+  background: var(--lo-subtle);
+  border: 1px solid var(--lo-border);
+  border-radius: 4px;
+}
+div.sourceCode > pre.sourceCode {
+  border: none;
+  background: transparent;
+}
+div.sourceCode > pre.sourceCode.numberSource { border-left: 1px solid var(--lo-border); }
+code:not(.sourceCode) {
+  background: var(--lo-subtle);
+  color: var(--lo-ink-strong);
+  padding: .12em .4em;
+  border-radius: 4px;
+  font-size: .88em;
+}
+
+// ---- Merknadsboksar, sitat og tabellar ----------------------
+.callout {
+  border-radius: 8px;
+  border-left-width: 4px;
+}
+.callout.callout-style-default .callout-title { font-weight: 600; }
+blockquote {
+  border-left: 3px solid var(--lo-border-strong);
+  color: var(--lo-muted);
+  font-style: normal;
+}
+.table { --bs-table-bg: transparent; --bs-table-color: var(--lo-ink); }
+.table > :not(caption) > * > * { border-bottom-color: var(--lo-border); }
+thead th {
+  background: var(--lo-subtle) !important;
+  border-bottom: 1px solid var(--lo-border-strong) !important;
+  font-weight: 600;
+}
+
+// ---- Knappar ------------------------------------------------
+.btn-primary {
+  --bs-btn-bg: var(--lo-accent);
+  --bs-btn-border-color: var(--lo-accent);
+  --bs-btn-hover-bg: var(--lo-accent-hover);
+  --bs-btn-hover-border-color: var(--lo-accent-hover);
+  --bs-btn-color: var(--lo-on-accent);
+  --bs-btn-hover-color: var(--lo-on-accent);
+  font-weight: 600;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--lo-ink-strong);
+  --bs-btn-border-color: var(--lo-border-strong);
+  --bs-btn-hover-bg: var(--lo-subtle);
+  --bs-btn-hover-color: var(--lo-ink-strong);
+  --bs-btn-hover-border-color: var(--lo-border-strong);
+  font-weight: 600;
+}
+
+// ---- Framside -----------------------------------------------
+// Toppbandet går over heile breidda, innhaldet står i ein smal kolonne
+.lo-hero {
+  margin-top: -32px;   // tett inntil navbaren
+  padding: 3.5rem 0 3rem;
+}
+.lo-hero-inni,
 .lo-framside {
   max-width: 880px;
   margin: 0 auto;
-  padding: 3.5rem 0 4rem;
+  padding: 0 1.25rem;
 }
-
+.lo-framside { padding-top: 2.5rem; padding-bottom: 4rem; }
 .lo-hero h1 {
-  font-size: clamp(2.4rem, 7vw, 4.2rem);
-  letter-spacing: -0.035em;
-  line-height: 1.02;
-  text-wrap: balance;
-  margin: 0 0 1.2rem;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  margin: 0 0 1.1rem;
   border: none;
 }
 .lo-hero .lo-ingress {
   font-size: 1.2rem;
   line-height: 1.55;
-  color: var(--lo-ink);
-  max-width: 34em;
+  color: var(--lo-muted);
+  max-width: 60ch;
   margin: 0;
 }
 
@@ -65,31 +223,31 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
-  margin: 3rem 0 3.5rem;
+  margin: 0 0 3.5rem;
+}
+.lo-veg, .lo-app {
+  background: var(--lo-surface);
+  border: 1px solid var(--lo-border);
+  border-top: 4px solid var(--lo-theme);
+  border-radius: 8px;
+  color: var(--lo-ink);
+  text-decoration: none;
+  box-shadow: var(--lo-shadow-sm);
+  transition: border-color .15s;
 }
 .lo-veg {
   display: block;
-  background: var(--lo-surface);
-  border: 1px solid var(--lo-border);
-  border-top: 4px solid var(--lo-accent, var(--lo-blue));
-  border-radius: 5px;
   padding: 1.1rem 1.2rem 1.25rem;
-  color: var(--lo-ink);
-  text-decoration: none;
-  box-shadow: 0 1px 3px rgba(2,6,23,.05);
-  transition: border-color .15s, transform .15s;
 }
-.lo-veg:hover,
-.lo-veg:focus-visible {
-  border-color: var(--lo-accent, var(--lo-blue));
+.lo-veg:hover, .lo-veg:focus-visible,
+.lo-app:hover, .lo-app:focus-visible {
+  border-color: var(--lo-theme);
   color: var(--lo-ink);
-  transform: translateY(-2px);
 }
-.lo-veg:focus-visible { outline: 2px solid var(--lo-blue); outline-offset: 3px; }
 .lo-veg-tittel {
   display: block;
   font-family: $headings-font-family;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1.35rem;
   letter-spacing: -0.02em;
   color: var(--lo-ink-strong);
@@ -97,7 +255,7 @@
 }
 .lo-veg-tittel::after {
   content: " \2192";
-  color: var(--lo-accent, var(--lo-blue));
+  color: var(--lo-theme);
 }
 .lo-veg-tekst {
   display: block;
@@ -112,7 +270,7 @@
   gap: 2.5rem;
 }
 .lo-siste h2 {
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   margin: 0 0 .6rem;
   padding-bottom: .5rem;
   border-bottom: 1px solid var(--lo-border-strong);
@@ -139,12 +297,12 @@
 .lo-meir { margin: .8rem 0 0; font-size: .95rem; }
 
 @media (max-width: 760px) {
-  .lo-framside { padding-top: 2rem; }
-  .lo-vegar { grid-template-columns: 1fr; margin: 2rem 0 2.5rem; }
+  .lo-hero { padding: 2.2rem 0 2rem; }
+  .lo-vegar { grid-template-columns: 1fr; margin-bottom: 2.5rem; }
   .lo-siste { grid-template-columns: 1fr; gap: 2rem; }
 }
 
-// ---- Appar -------------------------------------------------
+// ---- Appar --------------------------------------------------
 .lo-appar {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -154,23 +312,8 @@
 .lo-app {
   display: flex;
   flex-direction: column;
-  background: var(--lo-surface);
-  border: 1px solid var(--lo-border);
-  border-top: 4px solid var(--lo-accent, var(--lo-blue));
-  border-radius: 5px;
   overflow: hidden;
-  color: var(--lo-ink);
-  text-decoration: none;
-  box-shadow: 0 1px 3px rgba(2,6,23,.05);
-  transition: border-color .15s, transform .15s;
 }
-.lo-app:hover, .lo-app:focus-visible {
-  border-color: var(--lo-accent, var(--lo-blue));
-  color: var(--lo-ink);
-  transform: translateY(-2px);
-}
-.lo-app:focus-visible { outline: 2px solid var(--lo-blue); outline-offset: 3px; }
-
 // Biletet: 16:10. Manglar fila, viser flata namnet i staden.
 .lo-app-bilete {
   position: relative;
@@ -188,7 +331,7 @@
   padding: 1rem;
   text-align: center;
   font-family: $headings-font-family;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1.3rem;
   letter-spacing: -0.02em;
   color: var(--lo-muted);
@@ -201,14 +344,11 @@
   object-fit: cover;
   object-position: top center;
 }
-.lo-app-innhald {
-  display: block;
-  padding: .85rem 1rem 1rem;
-}
+.lo-app-innhald { display: block; padding: .85rem 1rem 1rem; }
 .lo-app-tittel {
   display: block;
   font-family: $headings-font-family;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1.1rem;
   color: var(--lo-ink-strong);
   margin-bottom: .25rem;
@@ -228,7 +368,7 @@
   overflow-wrap: anywhere;
 }
 
-// ---- 404 ---------------------------------------------------
+// ---- 404 ----------------------------------------------------
 .lo-404 {
   max-width: 640px;
   margin: 0 auto;
@@ -237,103 +377,38 @@
 .lo-404 .lo-404-kode {
   font-family: $font-family-monospace;
   color: var(--lo-muted);
-  margin: 0 0 .5rem;
+  margin: -.4rem 0 1.5rem;
 }
 
 // Sider med eigen h1 i innhaldet (framside, 404)
 .lo-utan-tittel #title-block-header { display: none; }
 
-// ---- Lesesider: tekst pa eit ark, ikkje rett pa rutene ------
-//  Gjeld innlegg og Om meg. Losingsforslaga har eiga, roleg flate (sja .lo-lf). Sider med full breidd
-//  (framside, lister) og app-sida beheld rutepapiret heilt fram.
-body:not(.fullcontent):not(.lo-utan-ark):not(.lo-lf) main.content {
-  background: var(--lo-surface);
-  border: 1px solid var(--lo-border);
-  border-radius: 6px;
-  box-shadow: 0 1px 3px rgba(2,6,23,.05);
-  padding: 2rem 2.5rem 2.5rem;
-}
-@media (max-width: 767.98px) {
-  body:not(.fullcontent):not(.lo-utan-ark):not(.lo-lf) main.content {
-    padding: 1.25rem 1rem 1.5rem;
-  }
-}
-
-// ---- Kodeblokk: berre ytste boks far kant -------------------
-div.sourceCode > pre.sourceCode {
-  border: none;
-  background: transparent;
-}
-div.sourceCode > pre.sourceCode.numberSource {
-  border-left: 1px solid var(--lo-border);
-}
-
-// ---- Losingsforslag: kvit flate, stilen berre i toppbandet ----
+// ---- Løysingsforslag: sand toppband med rutepapir, resten kvitt ----
 //  body-classes: lo-lf er sett i lf/_metadata.yml.
-body.lo-lf {
-  background-color: var(--lo-papir);
-  background-image: none;
-}
-// Toppbandet: krem (tavle i mork modus) med rutepapir og mint-strek
 .lo-lf .quarto-title-banner {
-  background-color: var(--lo-cream);
-  background-image:
-    linear-gradient(var(--lo-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--lo-grid) 1px, transparent 1px);
-  background-size: 24px 24px;
-  border-bottom: 3px solid var(--lo-mint);
+  background-color: var(--lo-sand);
 }
 .lo-lf .quarto-title-banner .subtitle {
-  color: var(--lo-ink);
+  color: var(--lo-muted);
   font-weight: 400;
   font-size: 1.2rem;
   margin-top: .3rem;
 }
-.lo-lf .quarto-title-banner .subtitle::after {
-  content: "";
-  display: block;
-  width: 56px;
-  height: 4px;
-  margin-top: 1rem;
-  background: var(--lo-mint);
-}
-.lo-lf .quarto-title-meta-heading {
-  font-family: $font-family-monospace;
-  font-size: .72rem;
-  letter-spacing: .04em;
-}
-.lo-lf .quarto-title-meta-contents {
-  font-family: $font-family-monospace;
-  font-size: .85rem;
-}
 
-// Delskilje (lf.lua gir «# Del 1 ...» klassen .lf-del)
+// Delskilje (lf.lua gir «# Del 1 ...» klassen .lf-del): roleg overskrift
 .lo-lf h1.lf-del {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: .3rem .9rem;
-  margin: 3.2rem 0 1.6rem;
-  padding: 1rem 1.25rem;
-  background: var(--lo-tavle);
-  border-radius: 6px;
+  margin: 3.2rem 0 1.4rem;
+  padding: 0;
   border: none;
+  font-size: 2rem;
 }
-.lo-lf h1.lf-del .lf-del-nr {
-  font-size: 1.7rem;
-  color: #{$lo-mint};
-  letter-spacing: -0.02em;
-}
+.lo-lf h1.lf-del .lf-del-nr { color: var(--lo-ink-strong); }
 .lo-lf h1.lf-del .lf-del-tekst {
-  font-family: $font-family-sans-serif;
-  font-weight: 400;
-  font-size: 1.1rem;
-  letter-spacing: 0;
-  color: #F7F5EF;
+  font-weight: 600;
+  color: var(--lo-muted);
 }
-.lo-lf h1.lf-del .anchorjs-link { color: #F7F5EF !important; }
 
-// Oppgave og deloppgave
+// Oppgåve og deloppgåve
 .lo-lf main h2 {
   margin-top: 2.6rem;
   padding-bottom: .35rem;
@@ -346,3 +421,95 @@ body.lo-lf {
   font-size: 1.05rem;
   letter-spacing: 0;
 }
+
+// ---- Oversikt over løysingsforslaga (lf.qmd, _lf-oversikt.ejs) ----
+.lo-lf-oversikt {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.2rem 3rem;
+}
+.lo-lf-fag h2 {
+  font-size: 1.35rem;
+  margin: 0 0 .4rem;
+  padding-bottom: .45rem;
+  border-bottom: 1px solid var(--lo-border-strong);
+}
+.lo-lf-rader { list-style: none; padding: 0; margin: 0; }
+.lo-lf-rader li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .55rem 0;
+  border-bottom: 1px solid var(--lo-border);
+}
+.lo-lf-namn { color: var(--lo-ink-strong); font-weight: 600; }
+.lo-lf-namn:hover { color: var(--lo-link); }
+.lo-lf-pdf {
+  font-family: $font-family-monospace;
+  font-size: .78rem;
+  color: var(--lo-link);
+  border: 1px solid var(--lo-border-strong);
+  border-radius: 4px;
+  padding: .05em .5em;
+}
+.lo-lf-pdf:hover { border-color: var(--lo-accent); }
+@media (max-width: 640px) {
+  .lo-lf-oversikt { grid-template-columns: 1fr; }
+}
+
+// ---- Bloggoversikta (blogg.qmd) -----------------------------
+// Kategoriane med vanlege bokstavar, og skildringa kort og jamn
+.quarto-grid-item .listing-categories .listing-category {
+  text-transform: none;
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.quarto-grid-item .card-text.listing-description,
+.quarto-grid-item .listing-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--lo-muted);
+}
+.quarto-grid-item .card-img-top {
+  border-bottom: 1px solid var(--lo-border);
+}
+.quarto-grid-item .listing-date { color: var(--lo-muted); }
+
+// ---- UU -------------------------------------------------------
+// Lenkjer i løpande tekst er understreka, så dei ikkje berre skil seg ut på farge
+main p a, main li a, main td a, main blockquote a, .callout-body a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+main p a:hover, main li a:hover, main td a:hover, .callout-body a:hover {
+  text-decoration-thickness: 2px;
+}
+// Unntak: lister og kort der heile rada eller kortet er lenkja
+.lo-liste a, .lo-lf-rader a, .lo-veg, .lo-app, .lo-meir a, .lo-lf-pdfknapp a,
+.quarto-grid-link, .listing-categories a, .about-links a, .nav-link {
+  text-decoration: none !important;
+}
+.lo-meir a:hover { text-decoration: underline !important; }
+
+// Metaoverskrifter og kategoriar: full kontrast (Quarto dempar med opacity)
+.quarto-title-meta-heading { opacity: 1 !important; color: var(--lo-muted) !important; }
+.quarto-grid-item .listing-categories .listing-category,
+.listing-categories .listing-category {
+  color: var(--lo-ink) !important;
+  opacity: 1 !important;
+}
+
+// PDF-knapp øvst i løysingsforslag (lf.lua)
+.lo-lf-pdfknapp { margin: 0 0 1.5rem; }
+.lo-lf-pdfknapp .btn { font-family: $font-family-sans-serif; }
+
+// Botnen
+.nav-footer { border-top: 1px solid var(--lo-border); font-size: .9rem; }
+.nav-footer a { color: var(--lo-link); }
+
+.nav-footer p a { text-decoration: underline; text-underline-offset: .18em; }

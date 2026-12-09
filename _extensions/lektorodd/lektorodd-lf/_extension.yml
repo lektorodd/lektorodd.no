@@ -1,10 +1,12 @@
 title: Lektorodd-lf
 author: Torodd F. Ottestad
-version: 2.0.0
+version: 3.0.0
 quarto-required: ">=1.7.0"
 contributes:
   formats:
     typst:
+      # Syntaksfargar i Fjord-paletten: petrol, havblå, tare og grå
+      highlight-style: lektorodd.theme
       template-partials:
         - typst-template.typ
         - typst-show.typ

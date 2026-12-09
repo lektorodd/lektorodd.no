@@ -5,6 +5,8 @@
 -- 2) «# Del 1», «# Del 1 - utan hjelpemiddel» eller «# Del 1: utan hjelpemiddel»
 --    blir eit tydeleg delskilje (klassen .lf-del på nett, eige band i PDF).
 --    Står det berre «Del 1» eller «Del 2», blir «utan/med hjelpemiddel» lagt til.
+-- 3) [ord]{.mark} blir markering (lys petrol) og [ord]{.u} strek under i PDF-en,
+--    også i tittelen. På nett gjer temaet det same med CSS.
 
 local auto_subtitle = nil
 
@@ -48,7 +50,7 @@ local function header(h)
       return { pandoc.RawBlock("typst", "#pagebreak(weak: true)"), h }
     end
   else
-    local c = pandoc.Inlines({ pandoc.Span(inlines(nr), { class = "lf-del-nr" }) })
+    local c = pandoc.Inlines({ pandoc.Span(inlines(rest ~= "" and (nr .. ":") or nr), { class = "lf-del-nr" }) })
     if rest ~= "" then
       c:insert(pandoc.Space())
       c:insert(pandoc.Span(inlines(rest), { class = "lf-del-tekst" }))
@@ -76,7 +78,35 @@ local function meta(m)
   return m
 end
 
+-- Signaturmarkeringar i PDF (#lo-mark og #lo-u i typst-template.typ)
+local function span(el)
+  if not quarto.doc.is_format("typst") then return nil end
+  local fn = nil
+  if el.classes:includes("mark") then fn = "lo-mark"
+  elseif el.classes:includes("u") then fn = "lo-u" end
+  if not fn then return nil end
+  local out = pandoc.List({ pandoc.RawInline("typst", "#" .. fn .. "[") })
+  out:extend(el.content)
+  out:insert(pandoc.RawInline("typst", "]"))
+  return out
+end
+
+-- 4) På nett: ein tydeleg PDF-knapp øvst, henta frå «pdf:» i front matter
+local function pdf_knapp(doc)
+  if not quarto.doc.is_format("html") then return nil end
+  local pdf = doc.meta.pdf
+  if pdf == nil then return nil end
+  local href = pandoc.utils.stringify(pdf)
+  local knapp = pandoc.RawBlock("html",
+    '<p class="lo-lf-pdfknapp"><a class="btn btn-outline-primary btn-sm" href="' .. href ..
+    '" download>Last ned som PDF</a></p>')
+  doc.blocks:insert(1, knapp)
+  return doc
+end
+
 return {
+  { Span = span },
+  { Pandoc = pdf_knapp },
   { Header = header },
   { Meta = meta },
 }

@@ -11,6 +11,7 @@ format-links:
 from: markdown+emoji
 author: "Torodd F. Ottestad"
 date: "09-19-2025"
+pdf: "S1-V25.pdf"
 categories: [S1, V25, eksamen]
 ---
 
@@ -91,7 +92,7 @@ x = \frac{1}{2} \quad &\vee \quad x = - \frac{3}{2}
 
 Teiknar forteiknslinje:
 
-![](2c.png)
+![](2c.png){fig-alt="Forteiknsskjema for g derivert av x frå minus 2 til 1. Faktoren 2x minus 1 skiftar forteikn i x lik ein halv, og 2x pluss 3 i x lik minus tre halvdelar. g derivert er positiv utanfor og negativ mellom desse punkta."}
 
 Ser at $g$ har toppunkt i $x=-\frac{3}{2}$ og botnpunkt i $x=\frac{1}{2}$.
 

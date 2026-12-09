@@ -11,6 +11,7 @@ format-links:
 from: markdown+emoji
 author: "Torodd F. Ottestad"
 date: "11-25-2025"
+pdf: "2PY-V25.pdf"
 categories: [2P-Y, V25, eksamen]
 draft: true
 ---

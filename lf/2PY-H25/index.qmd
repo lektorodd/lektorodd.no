@@ -11,6 +11,7 @@ format-links:
 from: markdown+emoji
 author: "Torodd F. Ottestad"
 date: "11-28-2025"
+pdf: "2PY-H25.pdf"
 categories: [2P-Y, H25, eksamen]
 ---
 
@@ -187,7 +188,7 @@ Bruker GeoGebra for å laga modellen. Sidan $x$ er månader etter februar 2025, 
 
 Legg inn verdiane i reknearket i GeoGebra, lagar punktliste og bruker denne inn i regresjonskommandoen for å finna ein eksponentiell modell.
 
-![GeoGebra skjermbilde](img/1a.png){width=80%}
+![GeoGebra skjermbilde](img/1a.png){width=80% fig-alt="GeoGebra: rekneark med år 0 til 4 og verdiane 1267, 1431, 1619, 1788 og 2032. RegEksp gir f av x lik 1271,12 gongar 1,12 opphøgd i x."}
 
 Modellen me får er: $$f(x)=1271\cdot 1.12^x$$
 
@@ -200,7 +201,7 @@ $$(1.12 - 1) \cdot 100\% = 12\%$$
 
 Løys likninga $$1271 \cdot 1.12^x = 20000$$ i GeoGebra:
 
-![CAS skjermbilde](img/1c.png){width=50%}
+![CAS skjermbilde](img/1c.png){width=50% fig-alt="GeoGebra CAS: Løys 20000 lik 1271 gongar 1,12 opphøgd i x gir x omtrent lik 24,32."}
 
 Det tek i følge modellen omlag 24 månader frå februar 2025, altså i februar 2027.
 
@@ -208,7 +209,7 @@ Det tek i følge modellen omlag 24 månader frå februar 2025, altså i februar 
 
 Skal han nå målet om 20 000 kr i månaden innan utgangen av 2025, må han auke inntekta frå 2032 kr i juni til 20000 kr i desember. Det er 6 månader. Løys likninga $$2032 \cdot a^6 = 20000$$ i GeoGebra:
 
-![CAS skjermbilde](img/1d.png){width=50%}
+![CAS skjermbilde](img/1d.png){width=50% fig-alt="GeoGebra CAS: Løys 2032 gongar a opphøgd i 6 lik 20000 gir a omtrent lik minus 1,46 eller 1,46."}
 
 Ser at $a \approx 1.46$. Dermed må den prosentvise auken vera på omlag $46 \%$ per månad.
 
@@ -218,7 +219,7 @@ Ser at $a \approx 1.46$. Dermed må den prosentvise auken vera på omlag $46 \%$
 
 Reknar ut måla i GeoGebra:
 
-![GeoGebra skjermbilde](img/2a.png){width=100%}
+![GeoGebra skjermbilde](img/2a.png){width=100% fig-alt="GeoGebra: ti verdiar i rekneark med median 123109,5, gjennomsnitt 232992,7, standardavvik 297326,14 og variasjonsbreidd 1042377."}
 
 - Medianen er 123 110 innbyggjarar.
 - Gjennomsnittet er 232 993 innbyggjarar.
@@ -243,7 +244,7 @@ Standardavviket som er på 388 000 i danmark understøtter dette, sidan det tyde
 
 Startar med å laga eit diagram i Excel som viser utviklinga i dei ulike aldersgruppene samla:
 
-![Diagram 1](img/3-1.png)
+![Diagram 1](img/3-1.png){fig-alt="Linjediagram over tid på internett per dag frå 2020 til 2024 for fem aldersgrupper. Gruppa 16 til 24 år ligg høgast og aukar frå 318 til 440 minutt, gruppa 65 til 79 år ligg lågast og aukar frå 60 til 127 minutt."}
 
 Her kan me sjå at nettbruken aukar i alle aldersgrupper i perioden totalt sett. Litt interessant at det var nedgang i aldersgruppa 9-15 år frå 2023 til 2024. Også interessant at det samme skjedde med aldersgruppa 16-24 år frå 2022 til 2023, før det auka att i 2024. 
 
@@ -252,23 +253,23 @@ I 2024 har også dei mellom 45-65 år for første gong høgare nettbruk enn dei 
 
 Ser vidare på korleis aldersgruppene fordeler seg i 2020 vs 2025 (litt det samme som i 1, men viser tydelegare fordelinga):
 
-![Diagram 2](img/3-2.png)
+![Diagram 2](img/3-2.png){fig-alt="Stabla stolpediagram over minutt per døgn på internett i 2020 og 2024, fordelt på fem aldersgrupper. Totalen er større i 2024."}
 
 Her ser me og at den samla internettbruken har auka mykje (gitt at det er omlag same tal personar i kvar aldersgruppe i 2020 og 2025). Dette trass i at 2020 og 2021 var år prega av koronapandemien, der både barn og unge hadde mykje heimeundervisning og vaksne jobba heimefrå. Det er ikkje teikn til at internettbruken har gått ned att etter pandemien.
 
 Gjer utrekning i prosentvis endring per aldersgruppe frå 2020 til 2025 i Excel:
 
-![Utrekning](img/3-3.png){width=80%, fig-align="center"}
+![Utrekning](img/3-3.png){width=80%, fig-align="center" fig-alt="Rekneark med minutt på internett for fem aldersgrupper frå 2020 til 2024 og endring i prosent: 36, 38, 38, 47 og 112 prosent."}
 
 Her ser me at det relativt er dei eldste (65-79 år) som har hatt den heilt klart største auken i internettbruk i perioden. Heile 112 % samanlikna med rundt 40 % for dei andre aldersgruppene. 
 
 Med tilhøyrande formlar: 
 
-![Formlar](img/3-4.png)
+![Formlar](img/3-4.png){fig-alt="Same rekneark med formlane vist: endring i prosent er rekna ut som verdien for 2024 delt på verdien for 2020, minus 1."}
 
 Me kan og rekna ut kor stor del av døgeret ungdom på 16-24 år brukar på internett i 2024:
 
-![Utrekning tid](img/3-5.png){width=80%, fig-align="center"}
+![Utrekning tid](img/3-5.png){width=80%, fig-align="center" fig-alt="GeoGebra CAS: 440 minutt delt på 60 gir 7,33 timar. Vaken tid er 24 minus 8 timar. Delen av vaken tid blir 45,83 prosent."}
 
 Her ser me at ungdom i aldersgruppa 16-24 år, som er dei som brukar klart mest internett, brukar omlag 46% av den vakne tida si (gitt at dei søv 8 timar per døgn) på internett i 2024.
 
@@ -284,7 +285,7 @@ Samstundes ser me at frå 2023 til 2024 har dei yngste (9-15 år) hatt ein liten
 
 Løsyer i CAS:
 
-![CAS skjermbilde](img/4.png){width=60%}
+![CAS skjermbilde](img/4.png){width=60% fig-alt="GeoGebra CAS: startbeløp 100000. Fatima får 136000, Adrian får 131939,53 med 1,057 opphøgd i 5, og Vegard får 138326,29."}
 
 I starten av 2025 hadde dei omlag dette på konto:
 
@@ -304,7 +305,7 @@ For å rekna ut sentralmål frå tabellen må me gå ut frå at personane er jam
 
 Bruker GeoGebra
 
-![GeoGebra skjermbilde](img/5.png){width=60%}
+![GeoGebra skjermbilde](img/5.png){width=60% fig-alt="GeoGebra: klassegrenser 0, 18, 50, 67, 80, 90 og 100 og tal personar 188, 347, 237, 103, 33 og 15. Gjennomsnittet er 42,42 og medianen 43,22."}
 
 Ser at gjennomsnittsalderen er omlag 42,4 år. 
 

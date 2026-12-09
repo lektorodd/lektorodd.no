@@ -1,11 +1,12 @@
 ---
 title: "Blogginnlegg"
+description: "Tips og erfaringar med KI, programmering og digitale verktøy i matematikk og geofag."
 from: markdown+emoji
 listing:
   type: grid
   contents: posts
   sort: "date desc"
-  fields: [image, date, title, reading-time, categories, description]
+  fields: [image, date, title, categories, description]
   sort-ui: false
   filter-ui: false
   categories: true

@@ -4,8 +4,9 @@ description: "Erfaringar med, og tankar kring Google-utfordraren Perplexity.ai"
 from: markdown+emoji
 author: "Torodd F. Ottestad"
 date: "2024-01-19"
-categories: [KI, verktøy, tips]
-image: "robotsvarar.png"
+categories: [KI, verktøy]
+image: "perplexity.svg"
+image-alt: "Eit spørsmål, eit svar med nummererte kjeldetilvisingar og tre kjeldekort"
 ---
 
 Dei siste månadane har eg prøvd ut det nye søkeverktøyet [Perplexity](https://www.perplexity.ai/). Verktøyet baserer seg på *samtalebaserte søk* etter informasjon og kunnskap, og nyttar kunstig intelligens i prosessen.

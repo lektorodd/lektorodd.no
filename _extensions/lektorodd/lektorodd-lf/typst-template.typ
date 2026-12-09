@@ -1,30 +1,163 @@
-// Lektorodd-lf: PDF-mal for løysingsforslag på lektorodd.no
-// Dempa Lektorodd-stil: kvit side, stilen berre i toppbandet.
-// Space Grotesk (titlar), Source Sans 3 (tekst), JetBrains Mono (kode og meta).
-// Fontane ligg i fonts/, logoen (B, understrek) er lagd rett inn under.
+// Lektorodd-lf: PDF-mal for løysingsforslag på lektorodd.no, i Lektorodd Fjord
+// Kvit og roleg side. Side 1 har sandfarga toppband med svakt petrol-rutenett,
+// ordmerket «lektorodd», tittel og éi metalinje. Petrol er grunntonen.
+// Figtree (titlar), Inter (tekst), IBM Plex Mono (kode og meta). Fontane ligg i fonts/.
 
 #let lo = (
-  cream: rgb("#F6F1E6"),
-  surface: rgb("#FCFAF4"),
-  border: rgb("#E8E1D2"),
-  border-strong: rgb("#D8D2C4"),
-  ink: rgb("#1F2933"),
-  ink-strong: rgb("#15202B"),
-  muted: rgb("#5B6573"),
-  blue: rgb("#2B6CB0"),
-  mint: rgb("#98D3B4"),
-  tavle: rgb("#15202B"),
-  on-dark: rgb("#F7F5EF"),
-  grid: rgb(31, 41, 51, 18),
+  bg: rgb("#FFFFFF"),
+  subtle: rgb("#EFF3F5"),
+  sand: rgb("#F4EFE6"),
+  grid: rgb("#E2DFD6"),             // tynne grå liner på sand, som på nett
+  border: rgb("#E2E6E9"),
+  border-strong: rgb("#C9CFD3"),
+  ink: rgb("#1E2A2E"),
+  ink-strong: rgb("#0E1B1F"),
+  muted: rgb("#5A6870"),
+  accent: rgb("#0F5E63"),           // petrol
+  accent-soft: rgb("#E6F4F5"),
+  link: rgb("#055156"),
+  mark: rgb("#89AEB0"),             // petrol-300 (molte krasja med sandbandet)
+  havbla: rgb("#1F6FB2"), havbla-soft: rgb("#E9F4FF"),
+  tare: rgb("#2F7434"), tare-soft: rgb("#E8F9E8"),
+  molte-text: rgb("#9C5800"), molte: rgb("#E8913A"), molte-soft: rgb("#FFF4EA"),
+  tyttebaer: rgb("#B8304A"), tyttebaer-soft: rgb("#FFEEEE"),
 )
 
-#let lo-logo = bytes("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 927 200\" width=\"927\" height=\"200\"><defs></defs><rect x=\"4\" y=\"120.0\" width=\"919.2\" height=\"44.0\" fill=\"#98D3B4\"></rect><path d=\"M22.6 160.0V20.0H45.6V160.0ZM116.0 162.8Q101.2 162.8 89.9 156.5Q78.60000000000001 150.2 72.30000000000001 138.7Q66.0 127.19999999999999 66.0 111.8V109.4Q66.0 93.8 72.2 82.4Q78.4 71.0 89.60000000000001 64.69999999999999Q100.80000000000001 58.39999999999999 115.4 58.39999999999999Q129.8 58.39999999999999 140.60000000000002 64.69999999999999Q151.4 71.0 157.4 82.4Q163.4 93.8 163.4 109.0V117.19999999999999H89.2Q89.6 128.8 97.4 135.8Q105.2 142.8 116.60000000000001 142.8Q127.80000000000001 142.8 133.20000000000002 137.9Q138.60000000000002 133.0 141.4 126.8L160.4 136.6Q157.60000000000002 142.0 152.3 148.1Q147.0 154.2 138.2 158.5Q129.4 162.8 116.0 162.8ZM89.4 99.8H140.0Q139.2 90.0 132.5 84.19999999999999Q125.80000000000001 78.39999999999999 115.2 78.39999999999999Q104.2 78.39999999999999 97.6 84.19999999999999Q91.0 90.0 89.4 99.8ZM183.0 160.0V20.0H206.0V98.6H209.4L245.0 61.19999999999999H275.20000000000005L227.4 109.0L276.8 160.0H247.0L209.4 119.8H206.0V160.0ZM328.2 160.0Q318.6 160.0 312.9 154.3Q307.2 148.6 307.2 138.8V80.19999999999999H281.4V61.19999999999999H307.2V29.400000000000006H330.2V61.19999999999999H358.6V80.19999999999999H330.2V135.0Q330.2 141.0 335.8 141.0H355.6V160.0ZM421.20000000000005 162.8Q406.40000000000003 162.8 394.70000000000005 156.7Q383.0 150.6 376.3 139.3Q369.6 128.0 369.6 112.19999999999999V109.0Q369.6 93.2 376.3 81.8Q383.0 70.39999999999999 394.70000000000005 64.39999999999999Q406.40000000000003 58.39999999999999 421.20000000000005 58.39999999999999Q436.0 58.39999999999999 447.6 64.39999999999999Q459.20000000000005 70.39999999999999 465.90000000000003 81.8Q472.6 93.2 472.6 109.0V112.19999999999999Q472.6 128.0 465.90000000000003 139.3Q459.20000000000005 150.6 447.6 156.7Q436.0 162.8 421.20000000000005 162.8ZM421.20000000000005 142.4Q433.8 142.4 441.8 134.3Q449.8 126.19999999999999 449.8 111.6V109.6Q449.8 95.0 441.8 86.9Q433.8 78.8 421.20000000000005 78.8Q408.6 78.8 400.6 86.9Q392.6 95.0 392.6 109.6V111.6Q392.6 126.19999999999999 400.6 134.3Q408.6 142.4 421.20000000000005 142.4ZM493.00000000000006 160.0V61.19999999999999H515.6V72.6H519.0Q521.2 66.39999999999999 526.4000000000001 63.599999999999994Q531.6 60.8 538.8000000000001 60.8H550.8000000000001V81.19999999999999H538.4000000000001Q528.4000000000001 81.19999999999999 522.2 86.5Q516.0 91.8 516.0 102.8V160.0ZM610.4 162.8Q595.6 162.8 583.9000000000001 156.7Q572.2 150.6 565.5 139.3Q558.8 128.0 558.8 112.19999999999999V109.0Q558.8 93.2 565.5 81.8Q572.2 70.39999999999999 583.9000000000001 64.39999999999999Q595.6 58.39999999999999 610.4 58.39999999999999Q625.2 58.39999999999999 636.8 64.39999999999999Q648.4 70.39999999999999 655.0999999999999 81.8Q661.8 93.2 661.8 109.0V112.19999999999999Q661.8 128.0 655.0999999999999 139.3Q648.4 150.6 636.8 156.7Q625.2 162.8 610.4 162.8ZM610.4 142.4Q623.0 142.4 631.0 134.3Q639.0 126.19999999999999 639.0 111.6V109.6Q639.0 95.0 631.0 86.9Q623.0 78.8 610.4 78.8Q597.8 78.8 589.8 86.9Q581.8 95.0 581.8 109.6V111.6Q581.8 126.19999999999999 589.8 134.3Q597.8 142.4 610.4 142.4ZM722.6 162.8Q710.6 162.8 700.2 156.9Q689.8000000000001 151.0 683.6 139.6Q677.4 128.2 677.4 112.19999999999999V109.0Q677.4 93.0 683.6 81.6Q689.8000000000001 70.19999999999999 700.1 64.29999999999998Q710.4 58.39999999999999 722.6 58.39999999999999Q731.8000000000001 58.39999999999999 738.2 60.599999999999994Q744.6 62.8 748.5 66.19999999999999Q752.4000000000001 69.6 754.6 73.6H758.0V20.0H780.8000000000001V160.0H758.4000000000001V147.0H755.0Q751.4000000000001 153.0 744.0 157.9Q736.6 162.8 722.6 162.8ZM729.4 142.8Q741.8000000000001 142.8 750.0 134.7Q758.2 126.6 758.2 111.6V109.6Q758.2 94.39999999999999 750.1 86.39999999999999Q742.0 78.39999999999999 729.4 78.39999999999999Q717.0 78.39999999999999 708.7 86.39999999999999Q700.4 94.39999999999999 700.4 109.6V111.6Q700.4 126.6 708.7 134.7Q717.0 142.8 729.4 142.8ZM846.4000000000001 162.8Q834.4000000000001 162.8 824.0000000000001 156.9Q813.6000000000001 151.0 807.4000000000001 139.6Q801.2 128.2 801.2 112.19999999999999V109.0Q801.2 93.0 807.4000000000001 81.6Q813.6000000000001 70.19999999999999 823.9000000000001 64.29999999999998Q834.2 58.39999999999999 846.4000000000001 58.39999999999999Q855.6000000000001 58.39999999999999 862.0000000000001 60.599999999999994Q868.4000000000001 62.8 872.3000000000001 66.19999999999999Q876.2 69.6 878.4000000000001 73.6H881.8000000000001V20.0H904.6000000000001V160.0H882.2V147.0H878.8000000000001Q875.2 153.0 867.8000000000001 157.9Q860.4000000000001 162.8 846.4000000000001 162.8ZM853.2 142.8Q865.6000000000001 142.8 873.8000000000002 134.7Q882.0000000000001 126.6 882.0000000000001 111.6V109.6Q882.0000000000001 94.39999999999999 873.9000000000001 86.39999999999999Q865.8000000000001 78.39999999999999 853.2 78.39999999999999Q840.8000000000001 78.39999999999999 832.5 86.39999999999999Q824.2 94.39999999999999 824.2 109.6V111.6Q824.2 126.6 832.5 134.7Q840.8000000000001 142.8 853.2 142.8Z\" fill=\"#15202B\"></path></svg>")
+#let lo-display = ("Figtree", "Inter")
+#let lo-sans = ("Inter",)
+#let lo-mono = ("IBM Plex Mono",)
 
-// Rutepapir: krem flate med tynne liner, 17 pt rute
-#let lo-rutepapir = tiling(size: (17pt, 17pt))[
-  #place(rect(width: 17pt, height: 17pt, fill: lo.cream, stroke: none))
-  #place(line(start: (0pt, 0pt), end: (17pt, 0pt), stroke: 0.4pt + lo.grid))
-  #place(line(start: (0pt, 0pt), end: (0pt, 17pt), stroke: 0.4pt + lo.grid))
+// Ordmerket er logoen: «lektorodd» i Figtree 700
+#let lo-ordmerke(size) = text(font: lo-display, weight: 700, size: size, fill: lo.ink-strong, tracking: -0.02em)[lektorodd]
+
+// ── Markering ────────────────────────────────────────────────
+// [ord]{.mark} gir lys petrol bak ordet, [ord]{.u} strek under (sjå lf.lua).
+// Skal brukast svært sjeldan, og ikkje i titlar.
+#let lo-mark(body) = box(
+  fill: lo.mark, radius: 3pt, inset: (x: 0.2em), outset: (y: 0.12em),
+  text(fill: lo.ink-strong, body),
+)
+
+#let lo-u(body) = underline(
+  stroke: (paint: lo.mark, thickness: 0.22em, cap: "butt"),
+  offset: 0.06em,
+  evade: false,
+  background: true,
+  body,
+)
+
+// ── Kodeblokk: lys grå flate, hårstrek, 4 pt hjørne ──────────
+#let lo-codeblock(body) = block(
+  width: 100%,
+  fill: lo.subtle,
+  stroke: 0.75pt + lo.border,
+  radius: 4pt,
+  inset: 10pt,
+  above: 1.1em,
+  below: 1.1em,
+  {
+    set text(font: lo-mono, size: 8.5pt, fill: lo.ink, features: (calt: 0, liga: 0))
+    set par(justify: false, leading: 0.62em)
+    body
+  },
+)
+
+// Quarto lagar kodeblokker med språk via Skylighting(). Vi byter ut blokka
+// og gjer linjenummera dempa grå, som på nettsida.
+#let Skylighting(fill: none, number: false, start: 1, sourcelines) = {
+  let blocks = []
+  let lnum = start - 1
+  for ln in sourcelines {
+    if number {
+      lnum = lnum + 1
+      blocks = blocks + box(
+        width: if start + sourcelines.len() > 999 { 30pt } else { 24pt },
+        text(fill: lo.muted, size: 7pt, [ #lnum ]),
+      )
+    }
+    blocks = blocks + ln + EndLine()
+  }
+  lo-codeblock({
+    show raw: it => text(font: lo-mono, size: 8.5pt, features: (calt: 0, liga: 0), it.text)
+    blocks
+  })
+}
+
+// ── Merknadsboksar ───────────────────────────────────────────
+// Kvit boks med farga venstrekant og tittelrad i lys tint. Teiknet i sirkelen
+// seier typen: i (note, petrol), ✓ (tip, tare), ! (important, havblå;
+// warning, molte), × (caution, tyttebær).
+#let lo-callout-label = state("lo-callout-label", none)
+
+#let lo-callout-status(icon_color) = {
+  if icon_color == rgb("#00A047") {
+    (lo.tare, lo.tare-soft, "✓")
+  } else if icon_color == rgb("#CC1914") {
+    (lo.havbla, lo.havbla-soft, "!")
+  } else if icon_color == rgb("#EB9113") {
+    (lo.molte-text, lo.molte-soft, "!")
+  } else if icon_color == rgb("#FC5300") {
+    (lo.tyttebaer, lo.tyttebaer-soft, "×")
+  } else {
+    (lo.accent, lo.accent-soft, "i")
+  }
+}
+
+#let callout(
+  body: [],
+  title: "Callout",
+  background_color: none,
+  icon: none,
+  icon_color: black,
+  body_background_color: none,
+) = {
+  let (status, soft, glyph) = lo-callout-status(icon_color)
+  let head = {
+    if icon != none {
+      box(
+        width: 4mm,
+        height: 4mm,
+        radius: 50%,
+        stroke: 0.9pt + status,
+        baseline: 0.8mm,
+        align(center + horizon, text(font: lo-mono, weight: "semibold", size: if glyph == "×" { 8pt } else { 6.5pt }, fill: status, top-edge: "x-height", bottom-edge: "baseline", glyph)),
+      )
+      h(6pt)
+    }
+    text(font: lo-display, weight: 700, size: 10.5pt, fill: lo.ink-strong, {
+      context {
+        let prefix = lo-callout-label.get()
+        if prefix != none {
+          prefix
+          if not empty(title) [: ]
+        }
+      }
+      title
+    })
+  }
+  block(
+    width: 100%,
+    breakable: true,
+    fill: lo.bg,
+    stroke: (left: 3pt + status, rest: 0.75pt + lo.border),
+    radius: 8pt,
+    clip: true,
+    above: 1em,
+    below: 1em,
+    {
+      set text(fill: lo.ink)
+      set par(justify: false)
+      block(width: 100%, fill: soft, inset: (x: 10pt, y: 6pt), above: 0pt, below: 0pt, breakable: false, sticky: true, head)
+      if body != [] { block(width: 100%, inset: (x: 10pt, y: 8pt), above: 0pt, below: 0pt, body) }
+    },
+  )
+}
+
+// Rutepapir: tynne grå liner, 18 pt rute (24 px på nett). Flisa har ingen
+// eigen botn, så skøytane mellom flisene viser sand og ikkje kvitt.
+#let lo-rutepapir = tiling(size: (18pt, 18pt))[
+  #place(line(start: (0pt, 0pt), end: (18pt, 0pt), stroke: 0.4pt + lo.grid))
+  #place(line(start: (0pt, 0pt), end: (0pt, 18pt), stroke: 0.4pt + lo.grid))
 ]
 
 // Plain tekst frå innhald (til å dele «Del 1: utan hjelpemiddel»)
@@ -33,6 +166,7 @@
   else if c.has("text") { c.text }
   else if c.has("children") { c.children.map(lo-tekst).join("") }
   else if c.has("body") { lo-tekst(c.body) }
+  else if c.has("child") { lo-tekst(c.child) }
   else if c == [ ] { " " }
   else { "" }
 }
@@ -49,15 +183,15 @@
   paper: "a4",
   lang: "nn",
   region: "NO",
-  font: ("Source Sans 3",),
+  font: lo-sans,
   fontsize: 10.5pt,
-  heading-family: ("Space Grotesk",),
-  heading-weight: 600,
+  heading-family: lo-display,
+  heading-weight: 700,
   heading-style: "normal",
   heading-decoration: none,
   heading-color: lo.ink-strong,
   heading-line-height: 0.65em,
-  codefont: ("JetBrains Mono",),
+  codefont: lo-mono,
   sectionnumbering: none,
   pagenumbering: "1 / 1",
   toc: false,
@@ -77,27 +211,42 @@
       #set text(font: codefont, size: 7.5pt, fill: lo.muted)
       #line(length: 100%, stroke: 0.5pt + lo.border-strong)
       #v(3pt)
-      // Side 1 har logoen i toppbandet. Resten av sidene har han nedst til høgre.
+      // Side 1 har ordmerket i toppbandet. Resten av sidene har det nedst til høgre.
       #let side = counter(page).display(pagenumbering, both: true)
       #if counter(page).get().first() == 1 {
         grid(
           columns: (1fr, auto),
-          align(left + horizon)[#if title != none { title } #h(6pt) lektorodd.no/lf],
+          align(left + horizon)[#if title != none { lo-tekst(title).replace("\u{a0}", "") } #h(6pt) lektorodd.no/lf],
           align(right + horizon, side),
         )
       } else {
         grid(
           columns: (1fr, auto, 1fr),
-          align(left + horizon)[#if title != none { title } #h(6pt) lektorodd.no/lf],
+          align(left + horizon)[#if title != none { lo-tekst(title).replace("\u{a0}", "") } #h(6pt) lektorodd.no/lf],
           align(center + horizon, side),
-          align(right + horizon, image(lo-logo, format: "svg", height: 9pt)),
+          align(right + horizon, lo-ordmerke(9pt)),
         )
       }
     ],
   )
 
-  set par(justify: true, leading: 0.68em, spacing: 1.05em)
+  // Venstrejustert brødtekst med god luft
+  set par(justify: false, leading: 0.8em, spacing: 1.35em)
   set text(lang: lang, region: region, font: font, size: fontsize, fill: lo.ink, hyphenate: true)
+
+  // Lister med dempa punkt
+  set list(indent: 0.4em, body-indent: 0.7em, spacing: 0.95em, marker: (text(fill: lo.muted)[•], text(fill: lo.muted)[–]))
+  set enum(indent: 0.4em, body-indent: 0.7em, spacing: 0.95em)
+
+  // Kryssreferanse-callouts kjem som figur; legg «Merknad 1:» framføre tittelen
+  show figure: it => {
+    if type(it.kind) != str or not it.kind.starts-with("quarto-callout-") {
+      return it
+    }
+    lo-callout-label.update([#it.supplement #it.counter.display(it.numbering)])
+    align(left, it.body)
+    lo-callout-label.update(none)
+  }
 
   // ── Delskilje: «# Del 1 ...» (sjå lf.lua) ───────────────────
   show heading.where(level: 1): it => {
@@ -105,30 +254,27 @@
     let i = t.position(": ")
     let nr = if i == none { t } else { t.slice(0, i) }
     let rest = if i == none { none } else { t.slice(i + 2) }
-    // Sideskiftet før Del 2 og vidare kjem frå lf.lua
-    block(width: 100%, fill: lo.tavle, radius: 4pt, inset: (x: 14pt, y: 11pt),
-          above: 1.6em, below: 1.2em, breakable: false)[
+    // Roleg overskrift som på nettsida. Sideskiftet før Del 2 kjem frå lf.lua.
+    block(width: 100%, above: 1.8em, below: 1.1em, breakable: false, sticky: true)[
       #set par(justify: false)
-      #text(font: heading-family, weight: 600, size: 15pt, fill: lo.mint, tracking: -0.01em)[#nr]
+      #text(font: heading-family, weight: 700, size: 20pt, fill: lo.ink-strong, tracking: -0.02em)[#nr#if rest != none [:]]
       #if rest != none [
-        #h(8pt)
-        #text(font: font, weight: 400, size: 11pt, fill: lo.on-dark)[#rest]
+        #text(font: heading-family, weight: 600, size: 20pt, fill: lo.muted, tracking: -0.02em)[#rest]
       ]
     ]
   }
 
-  // ── Oppgåve ────────────────────────────────────────────────
-  show heading.where(level: 2): it => block(above: 1.7em, below: 0.8em, breakable: false)[
-    #set par(justify: false)
-    #text(font: heading-family, weight: 600, size: 14pt, fill: lo.ink-strong, tracking: -0.02em)[#it.body]
-    #v(-4pt)
+  // ── Oppgåve: tynn linje under, som på nettsida ─────────────
+  show heading.where(level: 2): it => block(above: 1.7em, below: 0.9em, breakable: false, sticky: true)[
+    #set par(justify: false, leading: 0.3em)
+    #text(font: heading-family, weight: 700, size: 14pt, fill: lo.ink-strong, tracking: -0.01em)[#it.body]
+    #v(0.4em, weak: true)
     #line(length: 100%, stroke: 0.5pt + lo.border-strong)
   ]
 
-  // ── Deloppgåve: «### a) ...» ───────────────────────────────
-  show heading.where(level: 3): it => block(above: 1.3em, below: 0.6em, breakable: false)[
+  show heading.where(level: 3): it => block(above: 1.3em, below: 0.75em, breakable: false, sticky: true)[
     #set par(justify: false)
-    #text(font: heading-family, weight: 600, size: 11.5pt, fill: lo.ink-strong, tracking: -0.01em)[#it.body]
+    #text(font: heading-family, weight: 700, size: 11.5pt, fill: lo.ink-strong, tracking: -0.01em)[#it.body]
   ]
 
   show heading.where(level: 4): it => block(above: 1.1em, below: 0.5em)[
@@ -139,12 +285,18 @@
   // Utan ligaturar, så >= og != står slik elevane skriv dei
   show raw: set text(font: codefont, features: (calt: 0), ligatures: false)
   show raw.where(block: true): set text(size: 8.5pt, fill: lo.ink)
-  // Overstyrer grå boks frå Quarto: lys flate med mint venstrekant
-  show raw.where(block: true): set block(
-    width: 100%, fill: lo.surface, radius: 3pt, inset: (x: 10pt, y: 8pt),
-    stroke: (left: 2.5pt + lo.mint, rest: 0.5pt + lo.border),
-  )
-  show raw.where(block: false): set text(size: 0.9em, fill: lo.ink-strong)
+  // Kodeblokker utan språk (t.d. utskrift) får same boks som Skylighting-blokkene
+  show raw.where(block: true): it => lo-codeblock(it)
+  // Innebygd kode: lys boks. Lange bitar må kunne bryte linja og får difor
+  // ei samanhengande flate utan boks.
+  show raw.where(block: false): it => {
+    set text(size: 0.86em, fill: lo.ink-strong)
+    if it.text.len() <= 38 {
+      box(fill: lo.subtle, inset: (x: 3pt), outset: (y: 3pt), radius: 4pt, it)
+    } else {
+      highlight(fill: lo.subtle, radius: 0pt, top-edge: "ascender", bottom-edge: "descender", it)
+    }
+  }
 
   // Linjenummer på Python-kode (ikkje på utskrifta frå koden), som på nettsida
   show raw.where(block: true, lang: "python"): it => {
@@ -156,29 +308,33 @@
     it
   }
 
-  show link: set text(fill: lo.blue)
+  show link: it => {
+    set text(fill: lo.link)
+    if type(it.dest) == str { underline(offset: 1.6pt, stroke: 0.5pt + lo.link, it) } else { it }
+  }
 
-  // ── Toppband: krem med rutepapir, logo og tittel ────────────
+  // ── Toppband på side 1: sand med rutepapir, ordmerke, tittel og metalinje ──
+  // Resten av dokumentet er kvitt og roleg.
   if title != none {
     pad(x: -mx, top: -mtop)[
-      #block(width: 100%, fill: lo-rutepapir, inset: (x: mx, top: 1.3cm, bottom: 0.9cm),
-             stroke: (bottom: 0.6pt + lo.border-strong))[
-        #place(top + right, dy: -0.35cm, image(lo-logo, format: "svg", width: 2.6cm))
+      #block(width: 100%, fill: lo.sand, stroke: (bottom: 0.75pt + lo.border))[
+      #block(width: 100%, fill: lo-rutepapir, inset: (x: mx, top: 1.3cm, bottom: 0.9cm), above: 0pt, below: 0pt)[
+        #place(top + right, dy: -0.3cm, lo-ordmerke(14pt))
         #set par(justify: false, leading: 0.45em)
-        #text(font: heading-family, weight: 600, size: 26pt, fill: lo.ink-strong, tracking: -0.03em)[#title]
+        #text(font: heading-family, weight: 700, size: 26pt, fill: lo.ink-strong, tracking: -0.03em)[#title]
         #if subtitle != none {
           v(-2pt)
           text(font: font, size: 13pt, fill: lo.muted)[#subtitle]
         }
-        #v(8pt)
-        #rect(width: 56pt, height: 4pt, fill: lo.mint, stroke: none)
-        #v(6pt)
+        #v(10pt)
         #set text(font: codefont, size: 8pt, fill: lo.muted)
         #let meta = ()
         #if authors != none { for a in authors { meta.push(a.name) } }
         #if date != none { meta.push(date) }
         #meta.push[lektorodd.no/lf]
-        #meta.join(h(6pt) + text(fill: lo.border-strong)[|] + h(6pt))
+        // Komma mellom felta (ikkje midtprikk eller strek)
+        #meta.join(", ")
+      ]
       ]
     ]
     v(0.6cm)
@@ -193,10 +349,23 @@
 }
 
 // ── Tabellar ────────────────────────────────────────────────
-#set table(
-  inset: (x: 7pt, y: 6pt),
-  stroke: (x, y) => (
-    bottom: if y == 0 { 1pt + lo.ink-strong } else { 0.5pt + lo.border },
-  ),
-)
-#show table.cell.where(y: 0): set text(font: "Space Grotesk", weight: 600)
+// Fyller breidda. Overskriftsrada i Inter halvfeit på lys grå flate.
+#set table(inset: 6pt, stroke: 0.5pt + lo.border-strong)
+#show table: set text(size: 9.5pt)
+#show table: it => {
+  let has-header = it.children.any(c => c.func() == table.header)
+  if it.at("label", default: none) == <lo-table-done> {
+    show table.cell.where(y: 0): set text(weight: 600, fill: lo.ink-strong) if has-header
+    it
+  } else {
+    // Byggjer tabellen på nytt éin gong: full breidd og farga overskriftsrad
+    let fields = it.fields()
+    let children = fields.remove("children")
+    let cols = it.columns
+    let n = if type(cols) == int { cols } else if type(cols) == array { cols.len() } else { 1 }
+    let all-auto = if type(cols) == int { true } else if type(cols) == array { cols.all(c => c == auto) } else { false }
+    if all-auto and n > 1 { fields.columns = (1fr,) * n }
+    if has-header { fields.fill = (x, y) => if y == 0 { lo.subtle } else { none } }
+    [#table(..fields, ..children)<lo-table-done>]
+  }
+}

@@ -7,8 +7,8 @@ comments: false
 
 ```{=html}
 <div class="lo-404">
-  <p class="lo-404-kode">404</p>
-  <h1>Sida er <span class="mark">flytta</span> eller borte</h1>
+  <h1>Sida er flytta eller borte</h1>
+  <p class="lo-404-kode">Feil 404</p>
   <p>Det du leitar etter kan ha fått ny adresse då nettsida vart rydda.</p>
   <ul>
     <li><a href="/index.html">Framsida</a></li>

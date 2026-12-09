@@ -2,6 +2,7 @@
 title: "Om meg"
 from: markdown+emoji
 image: pb.jpg
+image-alt: "Portrett av Torodd, smilande i mørk genser mot lys bakgrunn"
 about:
   template: jolla
   links:
