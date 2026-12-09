@@ -16,7 +16,7 @@
   accent: rgb("#0F5E63"),           // petrol
   accent-soft: rgb("#E6F4F5"),
   link: rgb("#055156"),
-  mark: rgb("#D4E7E8"),             // petrol-100 (molte krasja med sandbandet)
+  mark: rgb("#89AEB0"),             // petrol-300 (molte krasja med sandbandet)
   havbla: rgb("#1F6FB2"), havbla-soft: rgb("#E9F4FF"),
   tare: rgb("#2F7434"), tare-soft: rgb("#E8F9E8"),
   molte-text: rgb("#9C5800"), molte: rgb("#E8913A"), molte-soft: rgb("#FFF4EA"),
