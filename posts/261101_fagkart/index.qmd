@@ -6,6 +6,7 @@ author: "Torodd F. Ottestad"
 date: "2026-11-01"
 categories: [matematikk, verktøy]
 image: bilete/blogg-tema.png
+image-alt: "Fagkart for S2 med tema som boksar og piler mellom dei"
 ---
 
 

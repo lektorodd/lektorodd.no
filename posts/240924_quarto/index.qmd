@@ -5,6 +5,7 @@ author: "Torodd F. Ottestad"
 date: "2024-09-24"
 categories: [verktøy, programmering]
 image: "quarto-logo.png"
+image-alt: "Logoen til Quarto"
 draft: true
 ---
 

@@ -1,0 +1,20 @@
+<script>
+// UU-rettingar etter lasting:
+// - Quarto merkjer både navbaren og tittelbandet som «banner».
+// - Korttitlar (h3) og «Kategoriar» (h5) i lister kjem rett etter h1.
+// - Samanfalda callout-hovud har aria-expanded utan rolle og kan ikkje nåast med tastatur.
+document.addEventListener("DOMContentLoaded", function () {
+  var tittel = document.getElementById("title-block-header");
+  if (tittel) { tittel.setAttribute("role", "region"); tittel.setAttribute("aria-label", "Sidetittel"); }
+  document.querySelectorAll(".quarto-listing-category-title, .quarto-listing .listing-title").forEach(function (h) {
+    h.setAttribute("role", "heading"); h.setAttribute("aria-level", "2");
+  });
+  document.querySelectorAll(".callout-header[aria-expanded]").forEach(function (h) {
+    h.setAttribute("role", "button");
+    if (!h.hasAttribute("tabindex")) h.tabIndex = 0;
+    h.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h.click(); }
+    });
+  });
+});
+</script>

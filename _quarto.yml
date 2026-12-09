@@ -33,6 +33,15 @@ website:
       - icon: rss-fill
         href: blogg.xml
         aria-label: RSS-straum for bloggen
+  page-footer:
+    left: "Torodd F. Ottestad, [post@lektorodd.no](mailto:post@lektorodd.no)"
+    right:
+      - text: "Om meg"
+        href: about.qmd
+      - text: "RSS"
+        href: blogg.xml
+      - text: "GitHub"
+        href: https://github.com/lektorodd
   google-analytics:
     tracking-id: "G-4BT5GQPJNJ"
     storage: none
@@ -44,6 +53,7 @@ format:
       light: [cosmo, theme-lektorodd.scss, lektorodd-nettstad.scss]
       dark: [cosmo, theme-lektorodd-dark.scss, lektorodd-nettstad.scss]
     respect-user-color-scheme: true
+    include-after-body: uu.html
     code-line-numbers: true
 
 execute:

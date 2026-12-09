@@ -91,8 +91,22 @@ local function span(el)
   return out
 end
 
+-- 4) På nett: ein tydeleg PDF-knapp øvst, henta frå «pdf:» i front matter
+local function pdf_knapp(doc)
+  if not quarto.doc.is_format("html") then return nil end
+  local pdf = doc.meta.pdf
+  if pdf == nil then return nil end
+  local href = pandoc.utils.stringify(pdf)
+  local knapp = pandoc.RawBlock("html",
+    '<p class="lo-lf-pdfknapp"><a class="btn btn-outline-primary btn-sm" href="' .. href ..
+    '" download>Last ned som PDF</a></p>')
+  doc.blocks:insert(1, knapp)
+  return doc
+end
+
 return {
   { Span = span },
+  { Pandoc = pdf_knapp },
   { Header = header },
   { Meta = meta },
 }

@@ -176,7 +176,7 @@ $$F(x) = 620 \cdot 1.045^x$$
 
 Plottar funksjonen i GeoGebra. Teikner inn linja $x=12$ for å finna produksjonen i desember 2025. Teikner inn linja $y=2000$ for å finna kva månad produksjonen er over 2000 flasker. Finn skjæringspunkta mellom $F(x)$ og dei to linjene.
 
-![📷 Plott av funksjonen](img/1a-1.png)
+![📷 Plott av funksjonen](img/1a-1.png){fig-alt="Graf av F av x lik 620 gongar 1,045 opphøgd i x. Punktet A er (12, 1051,446) og punktet B, der grafen skjer linja y lik 2000, er (26,608, 2000)."}
 
 Ser av punkt A at produksjonen i desember 2025 er på ca. 1050 flasker.
 
@@ -189,7 +189,7 @@ Ser av punkt B at produksjonen er over 2000 flasker når $x=27$. Dette vil seie 
 2) Set inn $x=12$ for å finna produksjonen i desember
 3) Løyser likninga $F(x)=2000$
 
-![📷 CAS](img/1a-2.png){width="55%"}
+![📷 CAS](img/1a-2.png){width="55%" fig-alt="GeoGebra CAS: F av 12 er omtrent 1051,45, og F av x lik 2000 gir x omtrent lik 26,61."}
 
 Ser av CAS at produksjonen i desember 2025 er på ca. 1050 flasker og at produksjonen er over 2000 flasker frå og med mars 2027.
 
@@ -200,7 +200,7 @@ Vekstfaktoren pr. mnd er $1,045$. For å finna prosentvis auke frå desember 202
 1) Reknar ut ny vekstfaktor
 2) Finn ut kva prosent det tilsvarar. 
 
-![📷 CAS](img/1b.png){width="55%"}
+![📷 CAS](img/1b.png){width="55%" fig-alt="GeoGebra CAS: 1,045 opphøgd i 24 er omtrent 2,88, og (2,88 minus 1) gongar 100 gir 187,6."}
 
 Auken frå desember 2024 til desember 2026 er omlag 187,6 %.
 
@@ -218,7 +218,7 @@ Mellom 25 og 54 milliardar bakteriar per $cm^3$ og omlag $150 cm^3$ kjøkkensvam
 :::
 
 ::: {.column width=40%}
-![📷](img/2a.png)
+![📷](img/2a.png){fig-alt="GeoGebra CAS: 25 milliardar gongar 150 er 3,75 gongar 10 i 12. 54 milliardar gongar 150 er 8,1 gongar 10 i 12."}
 :::
 
 ::::
@@ -237,7 +237,7 @@ Brukar gjennomsnittet av grensene for både lengde og tal bakteriar som estimat.
 :::
 
 ::: {.column width=40%}
-![📷](img/2b.png)
+![📷](img/2b.png){fig-alt="GeoGebra CAS: talet på bakteriar er 5,925 gongar 10 i 12, lengda er 1,1 gongar 10 i minus 6 meter, og totallengda blir 6,5175 gongar 10 i 6 meter."}
 :::
 
 ::::
@@ -279,7 +279,7 @@ $$C(x) = 3490 + 24x$$
 
 Plottar alle tre modellane i GeoGebra og ser kva tid $B$ vert billigare enn $A$ og $C$.
 
-![📷 Plott av modellane](img/4b.png)
+![📷 Plott av modellane](img/4b.png){fig-alt="Grafane til tre lineære modellar: A av x lik 50x, B av x lik 1995 pluss 30x og C av x lik 3490 pluss 24x. A og B skjer kvarandre i (99,8, 4987,5), B og C i (249,2, 9470)."}
 
 Ser av skjæringspunkta $D$ og $E$ at avtale B er den billigaste frå og med dag 100 til og med dag 249. 
 
@@ -300,7 +300,7 @@ Ser av skjæringspunkta $D$ og $E$ at avtale B er den billigaste frå og med dag
 
 Bruker CAS. Vel populasjonsstandardavvik (`stavvp`) sidan det er seks personar på laget og me har data på alle seks. 
 
-![📷 CAS](img/5a.png){width="45%"}
+![📷 CAS](img/5a.png){width="45%" fig-alt="GeoGebra CAS: Lag A har verdiane 15, 60, 24, 18, 45 og 78, median 34,5, gjennomsnitt 40 og standardavvik 23,22."}
 
 
 ### b) B og C vs A
@@ -328,11 +328,11 @@ Forslag til aldersfordelingar på lag B og C som svarar til opplysningane i oppg
 :::: {.columns}
 
 ::: {.column width="50%"}
-![📷 Forslag Lag B](img/5-LAGB.png)
+![📷 Forslag Lag B](img/5-LAGB.png){fig-alt="GeoGebra CAS: Lag B har verdiane 26, 43, 45, 47, 50 og 67, median 46, gjennomsnitt 46,33 og standardavvik 12,02."}
 :::
 
 ::: {.column width="50%"}
-![📷 Forslag Lag C](img/5-LAGC.png)
+![📷 Forslag Lag C](img/5-LAGC.png){fig-alt="GeoGebra CAS: Lag C har verdiane 12, 16, 30, 30, 82 og 85, median 30, gjennomsnitt 42,5 og standardavvik 29,75."}
 :::
 
 ::::
@@ -346,7 +346,7 @@ Ser av tabellen at $L(1) = a \cdot 1^b = 10$ som vil seie at $a = 10$.
 
 Bruker CAS for å rekna ut $b$:
 
-![📷 CAS](img/6a.png){width="45%"}
+![📷 CAS](img/6a.png){width="45%" fig-alt="GeoGebra CAS: L av x lik 10 gongar x opphøgd i b. L av 8 lik 20 gir b lik ein tredjedel."}
 
 Ser av CAS at $b = \frac{1}{3}$.
 
@@ -356,7 +356,7 @@ Ser av CAS at $b = \frac{1}{3}$.
 
 Bruker CAS
 
-![📷 CAS](img/6b.png){width="45%"}
+![📷 CAS](img/6b.png){width="45%" fig-alt="GeoGebra CAS: L av x lik 45 gir x omtrent lik 91,13, og 91,13 delt på 7 er omtrent 13,02."}
 
 **Det vil ta omlag 13 veker før ho klarar å springa 45 minutt samanhengande.**
 
@@ -364,7 +364,7 @@ Bruker CAS
 
 Bruker CAS. Finn gjennomsnittleg auke. Deler endring i tid med endring i dagar.
 
-![📷 CAS](img/6c.png){width="45%"}
+![📷 CAS](img/6c.png){width="45%" fig-alt="GeoGebra CAS: gjennomsnittleg vekstfart (L av 60 minus L av 1) delt på (60 minus 1) er omtrent 0,49."}
 
 **Gjennomsnittleg auke per dag frå dag 1 til 60 er omlag 0,5 min.**
 
@@ -375,22 +375,22 @@ Lagar litt grafar og utrekningar ut frå datamaterialet.
 
 Startar med eit stolpediagram for å få ei oversikt over datamaterialet. 
 
-![📷 Stolpediagram laga i Excel](img/7-stolpe.png)
+![📷 Stolpediagram laga i Excel](img/7-stolpe.png){fig-alt="Stolpediagram over timar per dag til inntektsgivande arbeid, hushaldarbeid og utdanning for menn og kvinner i 1970, 1990 og 2010. Menn brukar mindre tid på arbeid og meir på hushaldarbeid over tid, kvinner motsett."}
 
 Ser av stolpediagrammet at det er ein del endringar i tidsbruken til både kbinner og menn i perioden. Lagar eit nytt diagram der eg prøver å få fram endringane frå 1970 til 2010. 
 
-![📷 Endringsdiagram laga i Excel](img/7-endring.png)
+![📷 Endringsdiagram laga i Excel](img/7-endring.png){fig-alt="Liggjande stolpediagram over endring i timar frå 1970 til 2010. Kvinner: arbeid pluss 1,09, hushaldarbeid minus 2,09, utdanning pluss 0,19. Menn: arbeid minus 1,31, hushaldarbeid pluss 0,78, utdanning pluss 0,07."}
 
 Her ser me enno tydelegare dei store endringane som har skjedd. Kvinner bruker mykje mindre tid på hushaldsarbeid i 2010 enn i 1970, medan menn bruker meir tid på det same. Samstundes ser me at kvinner bruker mykje meir tid på inntektsgivande arbeid i 2010 enn i 1970, medan menn bruker mindre tid på det same. Begge kjønn bruker noko meir tid på utdanning. 
 
 Gjer nokre utrekningar for å seie meir om endringa. 
 
-![📷 Utrekningar i Excel](img/7-prosent.png)
+![📷 Utrekningar i Excel](img/7-prosent.png){fig-alt="Rekneark med timar for menn og kvinner i 1970, 1990 og 2010, og total og årleg endring i prosent for kvar aktivitet."}
 
 ::: {.callout-note collapse="true"}
 ## Formlar i Excel
 
-![📷 Formlar brukt i reknearket](img/7-formlar.png)
+![📷 Formlar brukt i reknearket](img/7-formlar.png){fig-alt="Same rekneark med formlane vist: total endring er verdien for 2010 delt på verdien for 1970, minus 1. Årleg endring er det same forholdet opphøgd i ein førtidel, minus 1."}
 
 :::
 

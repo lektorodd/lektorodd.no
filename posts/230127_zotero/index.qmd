@@ -6,6 +6,7 @@ description: "Kva Zotero er, kvifor det løner seg å bruke det i undervisinga, 
 date: "2023-01-27"
 categories: [verktøy]
 image: "forside_zot.jpg"
+image-alt: "Skjermbilete av framsida til Zotero med teksten «Your personal research assistant»"
 ---
 
 # Kva er Zotero?

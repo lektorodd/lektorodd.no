@@ -478,3 +478,38 @@ thead th {
   border-bottom: 1px solid var(--lo-border);
 }
 .quarto-grid-item .listing-date { color: var(--lo-muted); }
+
+// ---- UU -------------------------------------------------------
+// Lenkjer i løpande tekst er understreka, så dei ikkje berre skil seg ut på farge
+main p a, main li a, main td a, main blockquote a, .callout-body a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+main p a:hover, main li a:hover, main td a:hover, .callout-body a:hover {
+  text-decoration-thickness: 2px;
+}
+// Unntak: lister og kort der heile rada eller kortet er lenkja
+.lo-liste a, .lo-lf-rader a, .lo-veg, .lo-app, .lo-meir a, .lo-lf-pdfknapp a,
+.quarto-grid-link, .listing-categories a, .about-links a, .nav-link {
+  text-decoration: none !important;
+}
+.lo-meir a:hover { text-decoration: underline !important; }
+
+// Metaoverskrifter og kategoriar: full kontrast (Quarto dempar med opacity)
+.quarto-title-meta-heading { opacity: 1 !important; color: var(--lo-muted) !important; }
+.quarto-grid-item .listing-categories .listing-category,
+.listing-categories .listing-category {
+  color: var(--lo-ink) !important;
+  opacity: 1 !important;
+}
+
+// PDF-knapp øvst i løysingsforslag (lf.lua)
+.lo-lf-pdfknapp { margin: 0 0 1.5rem; }
+.lo-lf-pdfknapp .btn { font-family: $font-family-sans-serif; }
+
+// Botnen
+.nav-footer { border-top: 1px solid var(--lo-border); font-size: .9rem; }
+.nav-footer a { color: var(--lo-link); }
+
+.nav-footer p a { text-decoration: underline; text-underline-offset: .18em; }

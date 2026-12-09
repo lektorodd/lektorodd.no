@@ -6,6 +6,7 @@ author: "Torodd F. Ottestad"
 date: "2025-08-28"
 categories: [KI, programmering]
 image: "trillar.png"
+image-alt: "Appen Terningtrillar med åtte grupper på fem terningar kvar"
 ---
 
 ::: {.callout-tip}
@@ -35,11 +36,11 @@ For å testa verktøyet full fart laga eg ein terningtrillar til ein oppstarsakt
 
 Dette resulterte i ein heilt enkel app. Det var med vilje, sidan det fort kan oppstå utfordringar om ein legg til for mykje kompleksitet. 
 
-![](terning_v1.gif){width="75%"}
+![](terning_v1.gif){width="75%" fig-alt="Første versjon i Gemini Canvas: appen Terningtriller med fem terningar og knappen «Trill terninger»"}
 
 Vidare bad eg om litt betre grensesnitt. Kan tola mykje, men ikkje at terningane viser 1 før og under trilling... Resultatet vart straks betre. 
 
-![](terning_v2.gif){width="75%"}
+![](terning_v2.gif){width="75%" fig-alt="Andre versjon: same app, men terningane er tomme grå boksar"}
 
 Så rosina i pølsa og målet med appen. Trilling av eit gitt tal terningar for eit gitt tal grupper. Eg spurte fint:
 
@@ -47,7 +48,7 @@ Så rosina i pølsa og målet med appen. Trilling av eit gitt tal terningar for 
 
 Og ting starta å bli ganske bra: 
 
-![](terning_v3.gif){width="75%"}
+![](terning_v3.gif){width="75%" fig-alt="Tredje versjon: Terningtriller for grupper, med gruppe 1 til 3 og fem terningar i kvar"}
 
 Tre prompt og app klar for klasserommet. Etter dette gjorde eg ein del testing og tilpassing for å få appen til å bli litt betre:
 
@@ -58,7 +59,7 @@ Tre prompt og app klar for klasserommet. Etter dette gjorde eg ein del testing o
 
 Til slutt endte eg opp med [eit produkt](https://lektorodd.no/terning.html) som nesten kunne vore kommersielt... På kort tid, og utan å nytta programmeringskompetansen min i nokon grad. Dette kan altså alle få til.
 
-![](terning_final.gif){width="75%"}
+![](terning_final.gif){width="75%" fig-alt="Ferdig versjon: mørk app med fire grupper, knappen «Trill terningar» og eit sletteikon"}
 
 ::: {.callout-tip}
 ## Tips
@@ -98,7 +99,7 @@ Appen er ikkje 100%, men langt oppe på nittitalet. Modellen låser seg ofte til
 
 Du kan prøva appen på [`lektorodd.no/forteiknslinjer.html`](https://lektorodd.no/forteiknslinjer.html).
 
-![](forteikn.gif){width="75%"}
+![](forteikn.gif){width="75%" fig-alt="Forteiknsskjemagenerator med faktorane x+2 og x−2 og knappen «Lag forteiknsskjema»"}
 
 ## Andre testar: spelbasert læring
 
@@ -110,7 +111,7 @@ For å gjera dette på ein annan måte har eg prøvd å laga eit spel. Inspirert
 
 Prøv gjerne geotid her: [`lektorodd.no/geotid.html`](https://lektorodd.no/geotid.html)
 
-![](geotid.jpeg){width="75%"}
+![](geotid.jpeg){width="75%" fig-alt="Spelet Tidsreisa: kortet «Første moderne menneske» skal plasserast på ei tidslinje som byrjar med prekambrium, med poengsum øvst"}
 
 ## Utfordringar
 
