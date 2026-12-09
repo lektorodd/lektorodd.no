@@ -6,13 +6,14 @@
 
 #let lo = (
   cream: rgb("#F6F1E6"),
-  surface: rgb("#FCFAF4"),
-  border: rgb("#E8E1D2"),
-  border-strong: rgb("#D8D2C4"),
+  // Nøytrale gråtonar (ikkje krem), så sida er kvit og roleg
+  surface: rgb("#F7F8F8"),
+  border: rgb("#E3E6E8"),
+  border-strong: rgb("#CDD2D6"),
   ink: rgb("#1F2933"),
   ink-strong: rgb("#15202B"),
   muted: rgb("#5B6573"),
-  subtle: rgb("#EFE9DC"),
+  subtle: rgb("#EEF0F1"),
   blue: rgb("#2B6CB0"),
   green: rgb("#276749"),
   violet: rgb("#805AD5"),
@@ -48,8 +49,8 @@
 #let lo-codeblock(body) = block(
   width: 100%,
   fill: lo.surface,
-  stroke: (left: 3pt + lo.mint, rest: 1pt + lo.border),
-  radius: 5pt,
+  stroke: 0.75pt + lo.border,
+  radius: 4pt,
   inset: 10pt,
   above: 1.1em,
   below: 1.1em,
@@ -85,6 +86,8 @@
 // Quarto sine ikonfargar seier kva type det er: note, tip, important, warning, caution.
 #let lo-callout-label = state("lo-callout-label", none)
 
+#let font-sans = "Source Sans 3"
+
 #let lo-callout-status(icon_color) = {
   if icon_color == rgb("#00A047") {
     (lo.green, "✓")
@@ -108,42 +111,44 @@
   body_background_color: none,
 ) = {
   let (status, glyph) = lo-callout-status(icon_color)
+  // Som på nettsida: kvit boks, farga venstrekant og ei lys grå tittelrad
+  let head = {
+    if icon != none {
+      box(
+        width: 4mm,
+        height: 4mm,
+        radius: 50%,
+        stroke: 0.9pt + status,
+        baseline: 0.8mm,
+        align(center + horizon, text(font: "JetBrains Mono", weight: "bold", size: if glyph == "×" { 8pt } else { 6.5pt }, fill: status, top-edge: "x-height", bottom-edge: "baseline", glyph)),
+      )
+      h(6pt)
+    }
+    text(font: font-sans, weight: 600, size: 10.5pt, fill: lo.ink-strong, {
+      context {
+        let prefix = lo-callout-label.get()
+        if prefix != none {
+          prefix
+          if not empty(title) [: ]
+        }
+      }
+      title
+    })
+  }
   block(
     width: 100%,
     breakable: true,
-    fill: lo.surface,
-    stroke: (left: 4pt + status, rest: 1pt + lo.border),
-    radius: 5pt,
-    inset: (x: 12pt, y: 10pt),
+    fill: white,
+    stroke: (left: 3pt + status, rest: 0.75pt + lo.border),
+    radius: 4pt,
+    clip: true,
     above: 1em,
     below: 1em,
     {
       set text(fill: lo.ink)
       set par(justify: false)
-      block(breakable: false, sticky: true, below: if body != [] { 0.6em } else { 0pt }, {
-        if icon != none {
-          box(
-            width: 4.6mm,
-            height: 4.6mm,
-            radius: 50%,
-            stroke: 1.1pt + status,
-            baseline: 0.9mm,
-            align(center + horizon, text(font: "JetBrains Mono", weight: "bold", size: if glyph == "×" { 9pt } else { 7pt }, fill: status, top-edge: "x-height", bottom-edge: "baseline", glyph)),
-          )
-          h(7pt)
-        }
-        text(font: "Space Grotesk", weight: 600, size: 10.5pt, fill: lo.ink-strong, {
-          context {
-            let prefix = lo-callout-label.get()
-            if prefix != none {
-              prefix
-              if not empty(title) [: ]
-            }
-          }
-          title
-        })
-      })
-      if body != [] { body }
+      block(width: 100%, fill: lo.subtle, inset: (x: 10pt, y: 6pt), above: 0pt, below: 0pt, breakable: false, sticky: true, head)
+      if body != [] { block(width: 100%, inset: (x: 10pt, y: 8pt), above: 0pt, below: 0pt, body) }
     },
   )
 }
@@ -251,27 +256,24 @@
     let i = t.position(": ")
     let nr = if i == none { t } else { t.slice(0, i) }
     let rest = if i == none { none } else { t.slice(i + 2) }
-    // Sideskiftet før Del 2 og vidare kjem frå lf.lua
-    block(width: 100%, fill: lo.tavle, radius: 4pt, inset: (x: 14pt, y: 11pt),
-          above: 1.6em, below: 1.2em, breakable: false)[
+    // Roleg overskrift som på nettsida. Sideskiftet før Del 2 kjem frå lf.lua.
+    block(width: 100%, above: 1.8em, below: 1.1em, breakable: false, sticky: true)[
       #set par(justify: false)
-      #text(font: heading-family, weight: 600, size: 15pt, fill: lo.mint, tracking: -0.01em)[#nr]
+      #text(font: heading-family, weight: 600, size: 20pt, fill: lo.ink-strong, tracking: -0.02em)[#nr]
       #if rest != none [
-        #h(8pt)
-        #text(font: font, weight: 400, size: 11pt, fill: lo.on-dark)[#rest]
+        #text(font: heading-family, weight: 400, size: 20pt, fill: lo.muted, tracking: -0.02em)[ – #rest]
       ]
     ]
   }
 
-  // ── Oppgåve: kort mint-strek under, som i Danielsen-malen ────
+  // ── Oppgåve: tynn linje under, som på nettsida ─────────────
   show heading.where(level: 2): it => block(above: 1.7em, below: 0.9em, breakable: false, sticky: true)[
     #set par(justify: false, leading: 0.3em)
     #text(font: heading-family, weight: 600, size: 14pt, fill: lo.ink-strong, tracking: -0.01em)[#it.body]
-    #v(0.45em, weak: true)
-    #block(width: 12mm, height: 1.2mm, fill: lo.mint, above: 0pt, below: 0pt)
+    #v(0.4em, weak: true)
+    #line(length: 100%, stroke: 0.5pt + lo.border-strong)
   ]
 
-  // ── Deloppgåve: «### a) ...» ───────────────────────────────
   show heading.where(level: 3): it => block(above: 1.3em, below: 0.75em, breakable: false, sticky: true)[
     #set par(justify: false)
     #text(font: heading-family, weight: 600, size: 11.5pt, fill: lo.ink-strong, tracking: -0.01em)[#it.body]
@@ -313,11 +315,11 @@
     if type(it.dest) == str { underline(offset: 1.6pt, stroke: 0.5pt + lo.blue, it) } else { it }
   }
 
-  // ── Toppband: krem med rutepapir, logo og tittel ────────────
+  // ── Tittel: kvit, utan rutepapir, med tynn linje under ──────
   if title != none {
     pad(x: -mx, top: -mtop)[
-      #block(width: 100%, fill: lo-rutepapir, inset: (x: mx, top: 1.3cm, bottom: 0.9cm),
-             stroke: (bottom: 0.6pt + lo.border-strong))[
+      #block(width: 100%, inset: (x: mx, top: 1.3cm, bottom: 0.7cm),
+             stroke: (bottom: 0.5pt + lo.border-strong))[
         #place(top + right, dy: -0.35cm, image(lo-logo, format: "svg", width: 2.6cm))
         #set par(justify: false, leading: 0.45em)
         #text(font: heading-family, weight: 600, size: 26pt, fill: lo.ink-strong, tracking: -0.03em)[#title]
@@ -325,9 +327,7 @@
           v(-2pt)
           text(font: font, size: 13pt, fill: lo.muted)[#subtitle]
         }
-        #v(8pt)
-        #rect(width: 56pt, height: 4pt, fill: lo.mint, stroke: none)
-        #v(6pt)
+        #v(10pt)
         #set text(font: codefont, size: 8pt, fill: lo.muted)
         #let meta = ()
         #if authors != none { for a in authors { meta.push(a.name) } }
