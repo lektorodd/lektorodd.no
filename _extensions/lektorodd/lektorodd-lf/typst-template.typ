@@ -32,7 +32,7 @@
 
 // ── Markering ────────────────────────────────────────────────
 // [ord]{.mark} gir lys petrol bak ordet, [ord]{.u} strek under (sjå lf.lua).
-// Bruk markering éin gong per dokument, helst i tittelen.
+// Skal brukast svært sjeldan, og ikkje i titlar.
 #let lo-mark(body) = box(
   fill: lo.mark, radius: 3pt, inset: (x: 0.2em), outset: (y: 0.12em),
   text(fill: lo.ink-strong, body),

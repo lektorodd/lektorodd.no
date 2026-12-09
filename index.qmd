@@ -22,7 +22,7 @@ listing:
 ```{=html}
 <header class="lo-hero lo-toppband rutepapir column-screen">
   <div class="lo-hero-inni">
-    <h1>Matte, geofag og <span class="mark">kode</span></h1>
+    <h1>Matte, geofag og kode</h1>
     <p class="lo-ingress">Eg er Torodd, lektor i vidaregåande. Her legg eg ut løysingsforslag til eksamen, små appar eg har laga til timane, og tekstar om programmering og KI i skulen.</p>
   </div>
 </header>
